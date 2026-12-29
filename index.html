@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mon budget</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f6f4a">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--bg:#f3f5f2;--card:#fff;--ink:#17211b;--mute:#5d6b62;--line:#dde3dc;--acc:#1f6f4a;--on:#fff;--bad:#b3362b;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#101512;--card:#19211c;--ink:#e8eee9;--mute:#9bab9f;--line:#2b362f;--acc:#5fc492;--on:#08160e;--bad:#ff8a7d;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:16px 14px 40px}
+h1{font-size:1.35rem;margin:4px 0}h2{font-size:1.05rem;margin:0 0 8px;display:flex;justify-content:space-between;gap:8px}
+input,button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<style>.hero{background:var(--acc);color:var(--on);border-radius:18px;padding:16px;margin:10px 0 14px}.hero b{font-size:2.2rem;display:block}.bar{height:10px;border-radius:9px;background:rgba(128,128,128,.35);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:currentColor;width:0}#etat{color:var(--mute);font-size:.85rem}</style>
+<h1>Mon budget du mois</h1>
+<div id="etat" role="status">Chargement…</div>
+<section class="hero"><span>Il me reste</span><b id="reste">–</b><div class="bar"><i id="barre"></i></div><span id="resume"></span></section>
+<div id="app" hidden>
+<style>nav{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:14px}nav button,.seg button{padding:9px 2px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:.9rem}nav button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on);font-weight:600}
+:root{--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--s8:#ec4647;--other:#8b948d}
+@media (prefers-color-scheme:dark){:root{--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;--s6:#008300;--s7:#9085e9;--s8:#e66767}}</style>
+<nav aria-label="Sections"><button data-tab="budget" aria-pressed="true">Budget</button><button data-tab="graph">Graphiques</button><button data-tab="evo">Évolution</button><button data-tab="proj">Projection</button></nav>
+<div id="t-budget">
+<style>.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px}.row{display:grid;grid-template-columns:1fr 104px 40px;gap:6px;margin-top:8px}.row input{min-width:0;width:100%;background:transparent;border:1px solid var(--line);border-radius:10px;padding:9px}.row input.num{text-align:right}.row.u{grid-template-columns:1fr 80px 38px 24px}.row.u input{padding:9px 7px;font-size:.95rem}.unit{border:1px solid var(--acc);border-radius:10px;background:none;color:var(--acc);font-weight:700;padding:0}.del{padding:0;border:0;background:none;color:var(--mute);font-size:1.3rem}.info{font-size:.85rem;color:var(--mute);margin:3px 2px 0}.add{margin-top:10px;width:100%;padding:10px;border-radius:10px;border:1px dashed var(--acc);background:none;color:var(--acc);font-weight:600}.bad{color:var(--bad);font-weight:600}</style>
+<section class="card"><h2><span>1. Revenus</span><span id="tr"></span></h2><div id="revenus"></div><button class="add" data-add="revenus">+ Ajouter un revenu</button></section>
+<section class="card"><h2><span>2. Frais obligatoires</span><span id="tf"></span></h2><div id="frais"></div><button class="add" data-add="frais">+ Ajouter un frais</button></section>
+<section class="card"><h2><span>3. Répartir le reste</span><span id="tp"></span></h2><div id="parts"></div><div class="info" id="alerte"></div><button class="add" data-add="parts">+ Ajouter une part</button></section>
+<section class="card"><h2>Sauvegarde</h2><div class="info">Gardez une copie de temps en temps : vos données restent seulement sur ce téléphone.</div><button class="add" id="exporter">Télécharger une sauvegarde</button><label class="info">Restaurer une sauvegarde<br><input type="file" id="importer" accept=".json,application/json" style="max-width:100%"></label></section>
+</div>
+<div id="t-graph" hidden>
+<style>select,.field input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px;width:100%;min-width:0}.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}svg{display:block;width:100%;height:auto;touch-action:pan-y}.leg{display:flex;gap:8px;align-items:center;margin-top:8px;font-size:.9rem}.leg i{width:12px;height:12px;border-radius:3px;flex:none}.leg span{flex:1;min-width:0;overflow-wrap:anywhere}.hbar{height:12px;border-radius:0 4px 4px 0;margin:3px 0 0}</style>
+<section class="card"><select id="vue" aria-label="Données à afficher"><option value="all">Où vont mes revenus</option><option value="frais">Détail des frais</option><option value="rev">Sources de revenus</option><option value="parts">Répartition du reste</option></select>
+<div class="seg"><button id="g-rond" aria-pressed="true">Graphique rond</button><button id="g-barres" aria-pressed="false">Barres</button></div><div id="chart"></div></section>
+</div>
+<div id="t-evo" hidden>
+<style>.field{display:block;margin-top:10px;font-size:.9rem;color:var(--mute)}.field>*{display:block;margin-top:4px;color:var(--ink)}.hist{display:grid;grid-template-columns:1fr 1fr 40px;gap:6px;margin-top:6px}.hist b{grid-column:1/-1;margin-top:8px}.hist label{font-size:.8rem;color:var(--mute);min-width:0}.hist input{display:block;width:100%;min-width:0;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px}.hist .del{align-self:end;padding:8px 0}.tip{font-size:.85rem;margin-top:8px;min-height:2.6em}</style>
+<section class="card"><h2>Courbe dans le temps</h2><div id="courbe"></div></section>
+<section class="card"><h2>Mes mois</h2><label class="field">Mois<input type="month" id="mois"></label><button class="add" id="garder">Enregistrer le budget actuel pour ce mois</button><div class="info">Pour un mois passé, enregistrez-le puis corrigez ses montants ci-dessous.</div><div id="histo"></div></section>
+</div>
+<div id="t-proj" hidden>
+<section class="card"><h2>Projection</h2>
+<label class="field">Montant mis de côté chaque mois<select id="p-base"></select></label>
+<label class="field">Argent déjà de côté (€)<input id="p-start" inputmode="decimal" placeholder="0"></label>
+<label class="field">Intérêt annuel (%), facultatif<input id="p-rate" inputmode="decimal" placeholder="0"></label>
+<label class="field">Durée<select id="p-dur"><option value="6">6 mois</option><option value="12">1 an</option><option value="24">2 ans</option><option value="60">5 ans</option><option value="120">10 ans</option></select></label>
+<div id="p-res"></div><div id="p-chart"></div><div class="info">Estimation à montant constant, hors inflation et imprévus.</div></section>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id), KEY='monbudget-v1';
+const uid=()=>Math.random().toString(36).slice(2,9);
+const line=(n,v='')=>({id:uid(),n,v});
+const fresh=()=>({revenus:[line('Salaire')],frais:[line('Loyer'),line('Électricité / gaz'),line('Téléphone / internet'),line('Assurances'),line('Transport')],parts:[line('Courses','40'),line('Épargne','30'),line('Loisirs','20'),line('Imprévus','10')],hist:{},proj:null});
+const num=s=>{const x=parseFloat(String(s).replace(/\s/g,'').replace(',','.'));return isFinite(x)&&x>0?x:0};
+const eur=x=>x.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+const pct=(a,b)=>b>0?(a/b*100).toLocaleString('fr-FR',{maximumFractionDigits:1})+' %':'– %';
+const sum=l=>l.reduce((t,x)=>t+num(x.v),0);
+const unit=(x,k)=>x.u||(k==='parts'?'%':'€');
+const rev=()=>sum(state.revenus);
+const base=k=>k==='parts'?Math.max(rev()-totF(),0):rev();
+const amt=(x,k)=>unit(x,k)==='%'?base(k)*num(x.v)/100:num(x.v);
+const totF=()=>state.frais.reduce((t,x)=>t+amt(x,'frais'),0);
+const totP=()=>state.parts.reduce((t,x)=>t+amt(x,'parts'),0);
+let state=fresh(), ref=null, dirty=false, timer=null, saving=false, ready=false;
+const valid=d=>d&&['revenus','frais','parts'].every(k=>Array.isArray(d[k]));
+const copy=d=>JSON.parse(JSON.stringify({revenus:d.revenus,frais:d.frais,parts:d.parts,hist:d.hist||{},proj:d.proj||null},(k,v)=>k==='el'?undefined:v));
+
+function draw(){
+  for(const k of ['revenus','frais','parts']){
+    $(k).textContent='';
+    for(const it of state[k]){
+      const wrap=document.createElement('div');
+      wrap.innerHTML='<div class="row"><input aria-label="Nom" placeholder="Nom"><input class="num" inputmode="decimal"><button class="del" aria-label="Supprimer">×</button></div><div class="info"></div>';
+      if(k!=='revenus'){
+        const row=wrap.querySelector('.row'), u=document.createElement('button');
+        row.classList.add('u'); u.className='unit'; u.textContent=unit(it,k);
+        u.setAttribute('aria-label','Saisie en '+unit(it,k)+', toucher pour changer');
+        u.onclick=()=>{
+          const b=base(k), to=unit(it,k)==='€'?'%':'€';
+          if(num(it.v)){
+            if(!b){it.el.textContent=k==='parts'?'Il faut d’abord un reste à répartir.':'Saisissez d’abord vos revenus.';return}
+            const v=to==='%'?num(it.v)/b*100:b*num(it.v)/100;
+            it.v=String(Math.round(v*10000)/10000).replace('.',',');
+          }
+          it.u=to; draw(); changed();
+        };
+        row.insertBefore(u,row.lastElementChild);
+      }
+      const [name,val]=wrap.querySelectorAll('input');
+      name.value=it.n; val.value=it.v;
+      val.placeholder=k==='revenus'?'€':unit(it,k); val.setAttribute('aria-label',val.placeholder==='%'?'Pourcentage':'Montant en euros');
+      name.oninput=()=>{it.n=name.value;changed()};
+      val.oninput=()=>{it.v=val.value;changed()};
+      wrap.querySelector('.del').onclick=()=>{state[k]=state[k].filter(x=>x!==it);draw();changed()};
+      it.el=wrap.querySelector('.info');
+      $(k).append(wrap);
+    }
+  }
+  calc(); drawHist();
+}
+function calc(){
+  const r=rev(), f=totF(), reste=r-f, dispo=Math.max(reste,0), mp=totP(), tp=dispo?mp/dispo*100:0;
+  $('reste').textContent=eur(reste);
+  $('resume').textContent=r?(reste<0?'Attention : vos frais dépassent vos revenus.':pct(reste,r)+' de vos revenus · frais : '+pct(f,r)):'Saisissez vos revenus pour commencer.';
+  $('barre').style.width=(r?Math.min(dispo/r*100,100):0)+'%';
+  $('tr').textContent=eur(r); $('tf').textContent=eur(f);
+  $('tp').textContent=eur(mp)+' · '+pct(mp,dispo);
+  state.revenus.forEach(x=>x.el.textContent=eur(num(x.v))+' · '+pct(num(x.v),r)+' des revenus');
+  state.frais.forEach(x=>x.el.textContent=eur(amt(x,'frais'))+' · '+pct(amt(x,'frais'),r)+' des revenus');
+  state.parts.forEach(x=>{const m=amt(x,'parts');x.el.textContent=eur(m)+' · '+pct(m,dispo)+' du reste · '+pct(m,r)+' des revenus'});
+  const d=dispo-mp, a=$('alerte'), ecart=Math.abs(d), both=eur(ecart)+(dispo?' ('+pct(ecart,dispo)+' du reste)':'');
+  a.className='info'+(d<-0.005?' bad':'');
+  charts();
+  a.textContent=ecart<0.005?(dispo?'Tout le reste est réparti.':''):d>0?'Il reste à répartir : '+both+'.':'Vous dépassez de '+both+'.';
+}
+const NS='http://www.w3.org/2000/svg';
+function el(tag,attrs={},text){const e=document.createElementNS(tag==='svg'||['path','circle','line','text','g'].includes(tag)?NS:'http://www.w3.org/1999/xhtml',tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e}
+let vue='all', forme='rond', tab='budget';
+function data(){
+  const reste=base('parts');
+  const nom=x=>x.n.trim()||'Sans nom';
+  let l;
+  if(vue==='rev')l=state.revenus.map(x=>[nom(x),num(x.v)]);
+  else if(vue==='frais')l=state.frais.map(x=>[nom(x),amt(x,'frais')]);
+  else{
+    l=state.parts.map(x=>[nom(x),amt(x,'parts')]);
+    if(vue==='all'){
+      l.unshift(['Frais obligatoires',totF()]);
+      const libre=reste-totP();
+      if(libre>0.005)l.push(['Non réparti',libre]);
+    }
+  }
+  l=l.filter(x=>x[1]>0);
+  if(l.length>8)l=[...l.slice(0,7),['Autres',l.slice(7).reduce((t,x)=>t+x[1],0)]];
+  return l.map((x,i)=>({n:x[0],v:x[1],c:x[0]==='Autres'&&i===7?'var(--other)':`var(--s${i+1})`}));
+}
+function charts(){
+  const box=$('chart'); box.textContent='';
+  const l=data(), t=l.reduce((a,x)=>a+x.v,0);
+  if(!t){box.append(el('div',{class:'info'},'Saisissez des montants dans l’onglet Budget.'));return project()}
+  if(forme==='rond'){
+    const svg=el('svg',{viewBox:'0 0 220 220',role:'img','aria-label':'Graphique rond'});
+    const mid=el('text',{x:110,y:106,'text-anchor':'middle',fill:'currentColor','font-size':17,'font-weight':700},eur(t));
+    const sub=el('text',{x:110,y:126,'text-anchor':'middle',fill:'var(--mute)','font-size':11},'Total');
+    let a=-Math.PI/2;
+    const pt=(a,r)=>`${110+r*Math.cos(a)} ${110+r*Math.sin(a)}`;
+    for(const x of l){
+      const b=a+Math.min(x.v/t*2*Math.PI,2*Math.PI-0.0001), big=b-a>Math.PI?1:0;
+      const p=el('path',{d:`M${pt(a,105)}A105 105 0 ${big} 1 ${pt(b,105)}L${pt(b,70)}A70 70 0 ${big} 0 ${pt(a,70)}Z`,style:`fill:${x.c};stroke:var(--card);stroke-width:2`});
+      p.onclick=()=>{mid.textContent=eur(x.v);sub.textContent=x.n.slice(0,20)+' · '+pct(x.v,t)};
+      svg.append(p); a=b;
+    }
+    svg.append(mid,sub); box.append(svg);
+  }
+  const max=Math.max(...l.map(x=>x.v));
+  for(const x of l){
+    const row=el('div',{class:'leg'});
+    row.append(el('i',{style:'background:'+x.c}),el('span',{},x.n),el('b',{},eur(x.v)+' · '+pct(x.v,t)));
+    box.append(row);
+    if(forme==='barres')box.append(el('div',{class:'hbar',style:`width:${x.v/max*100}%;background:${x.c}`}));
+  }
+  project();
+}
+// Courbes : points = [{x, label, vals:[...]}]
+function lines(box,pts,series){
+  box.textContent='';
+  const W=320,H=190,L=46,R=8,T=8,B=22;
+  const all=pts.flatMap(p=>p.vals), lo=Math.min(0,...all), hi=Math.max(1,...all);
+  const x0=pts[0].x, x1=pts[pts.length-1].x;
+  const X=v=>x1===x0?(L+W-R)/2:L+(v-x0)/(x1-x0)*(W-L-R), Y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+  const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Courbe'});
+  const short=v=>Math.abs(v)>=10000?Math.round(v/1000)+' k€':Math.round(v)+' €';
+  for(let i=0;i<=3;i++){const v=lo+(hi-lo)*i/3;svg.append(el('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),style:'stroke:var(--line)'}),el('text',{x:L-4,y:Y(v)+3,'text-anchor':'end','font-size':9,fill:'var(--mute)'},short(v)))}
+  svg.append(el('text',{x:L,y:H-6,'font-size':9,fill:'var(--mute)'},pts[0].label));
+  if(pts.length>1)svg.append(el('text',{x:W-R,y:H-6,'text-anchor':'end','font-size':9,fill:'var(--mute)'},pts[pts.length-1].label));
+  series.forEach((s,i)=>{
+    svg.append(el('path',{d:pts.map((p,j)=>(j?'L':'M')+X(p.x)+' '+Y(p.vals[i])).join(''),style:`fill:none;stroke:${s.c};stroke-width:2`}));
+    if(pts.length<=24)pts.forEach(p=>svg.append(el('circle',{cx:X(p.x),cy:Y(p.vals[i]),r:4,style:`fill:${s.c};stroke:var(--card);stroke-width:2`})));
+  });
+  const cross=el('line',{y1:T,y2:H-B,style:'stroke:var(--mute)'}); svg.append(cross);
+  const tip=el('div',{class:'tip','aria-live':'polite'});
+  const pick=p=>{cross.setAttribute('x1',X(p.x));cross.setAttribute('x2',X(p.x));tip.textContent=p.label+' — '+series.map((s,i)=>s.n+' : '+eur(p.vals[i])).join(' · ')};
+  svg.onpointerdown=svg.onpointermove=e=>{const b=svg.getBoundingClientRect(),px=(e.clientX-b.left)/b.width*W;pick(pts.reduce((a,p)=>Math.abs(X(p.x)-px)<Math.abs(X(a.x)-px)?p:a))};
+  box.append(svg);
+  if(series.length>1)for(const s of series){const row=el('div',{class:'leg'});row.append(el('i',{style:'background:'+s.c}),el('span',{},s.n));box.append(row)}
+  box.append(tip); pick(pts[pts.length-1]);
+}
+const mLabel=k=>{const [y,m]=k.split('-');return new Date(y,m-1,1).toLocaleDateString('fr-FR',{month:'short',year:'numeric'})};
+const mIndex=k=>{const [y,m]=k.split('-');return y*12+ +m};
+const months=()=>Object.keys(state.hist).sort();
+function curve(){
+  const k=months();
+  if(!k.length){$('courbe').textContent='Enregistrez un premier mois ci-dessous pour démarrer la courbe.';return}
+  lines($('courbe'),k.map(m=>{const h=state.hist[m],r=num(h.r),f=num(h.f);return{x:mIndex(m),label:mLabel(m),vals:[r,f,r-f]}}),[{n:'Revenus',c:'var(--s1)'},{n:'Frais',c:'var(--s2)'},{n:'Reste',c:'var(--s3)'}]);
+}
+function drawHist(){
+  const box=$('histo'); box.textContent='';
+  for(const m of months().reverse()){
+    const h=state.hist[m], g=el('div',{class:'hist'});
+    g.append(el('b',{},mLabel(m)));
+    for(const [key,label] of [['r','Revenus (€)'],['f','Frais (€)']]){
+      const lab=el('label',{},label), inp=el('input',{inputmode:'decimal'});
+      inp.value=h[key]; inp.oninput=()=>{h[key]=inp.value;changed()};
+      lab.append(inp); g.append(lab);
+    }
+    const del=el('button',{class:'del','aria-label':'Supprimer '+mLabel(m)},'×');
+    del.onclick=()=>{ if(del.textContent==='×'){del.textContent='OK?';return} delete state.hist[m];drawHist();changed()};
+    g.append(del); box.append(g);
+  }
+}
+const settings=()=>{if(!state.proj){const e=state.parts.find(x=>/pargne/i.test(x.n));state.proj={base:e?e.id:'reste',start:'',rate:'',dur:'12'}}return state.proj};
+function project(){
+  curve();
+  const p=state.proj||{base:(state.parts.find(x=>/pargne/i.test(x.n))||{}).id||'reste',start:'',rate:'',dur:'12'};
+  const reste=rev()-totF(), k=months();
+  const opts=[['reste','Tout le reste',reste],...state.parts.map(x=>[x.id,'Part « '+(x.n||'Sans nom')+' »',amt(x,'parts')])];
+  if(k.length)opts.push(['moy','Moyenne du reste de mes mois',k.reduce((t,m)=>t+num(state.hist[m].r)-num(state.hist[m].f),0)/k.length]);
+  const sel=$('p-base'); sel.textContent='';
+  for(const [v,n,m] of opts)sel.append(el('option',{value:v},n+' ('+eur(m)+')'));
+  const cur=opts.find(o=>o[0]===p.base)||opts[0];
+  sel.value=cur[0]; $('p-dur').value=p.dur;
+  if(document.activeElement!==$('p-start'))$('p-start').value=p.start;
+  if(document.activeElement!==$('p-rate'))$('p-rate').value=p.rate;
+  const m=cur[2], start=num(p.start), rate=num(p.rate)/100/12, n=+p.dur, now=new Date();
+  let v=start; const pts=[];
+  for(let i=0;i<=n;i++){
+    if(i)v=v*(1+rate)+m;
+    const label=new Date(now.getFullYear(),now.getMonth()+i,1).toLocaleDateString('fr-FR',{month:'short',year:'numeric'});
+    pts.push({x:i,label,vals:rate?[v,start+m*i]:[v]});
+  }
+  const res=$('p-res'); res.textContent='';
+  res.append(el('p',{},'Total estimé en '+pts[n].label+' : '),el('b',{style:'font-size:1.8rem'},eur(v)));
+  if(rate)res.append(el('div',{class:'info'},'dont intérêts : '+eur(v-start-m*n)));
+  lines($('p-chart'),pts,rate?[{n:'Avec intérêts',c:'var(--s1)'},{n:'Sans intérêts',c:'var(--s2)'}]:[{n:'Total',c:'var(--s1)'}]);
+}
+$('vue').onchange=e=>{vue=e.target.value;charts()};
+for(const f of ['rond','barres'])$('g-'+f).onclick=()=>{forme=f;for(const g of ['rond','barres'])$('g-'+g).setAttribute('aria-pressed',g===f);charts()};
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(c=>{c.setAttribute('aria-pressed',c===b);$('t-'+c.dataset.tab).hidden=c!==b})});
+for(const [id,key] of [['p-base','base'],['p-dur','dur'],['p-start','start'],['p-rate','rate']])$(id).addEventListener(id==='p-start'||id==='p-rate'?'input':'change',e=>{settings()[key]=e.target.value;changed()});
+{const d=new Date();$('mois').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+$('garder').onclick=()=>{const m=$('mois').value;if(!/^\d{4}-\d{2}$/.test(m))return;state.hist[m]={r:String(Math.round(sum(state.revenus)*100)/100),f:String(Math.round(totF()*100)/100)};drawHist();changed();$('garder').textContent='Mois enregistré ✓';setTimeout(()=>$('garder').textContent='Enregistrer le budget actuel pour ce mois',2000)};
+function local(){try{localStorage.setItem(KEY,JSON.stringify(copy(state)));$('etat').textContent='Enregistré sur ce téléphone.'}catch(e){$('etat').textContent='Impossible d’enregistrer sur ce téléphone.'}}
+function changed(){
+  calc(); local(); dirty=true;
+  if(ref){$('etat').textContent='Enregistrement…';clearTimeout(timer);timer=setTimeout(save,700)}
+}
+async function save(){
+  if(saving){timer=setTimeout(save,500);return}
+  saving=true; dirty=false;
+  try{await ref.set(copy(state));if(!dirty)$('etat').textContent='Enregistré.'}
+  catch(e){dirty=true;$('etat').textContent='Non enregistré en ligne. Modifiez une case pour réessayer.'}
+  saving=false;
+}
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{state[b.dataset.add].push(line(''));draw();changed();$(b.dataset.add).lastChild.querySelector('input').focus()});
+
+function show(msg){ready=true;$('etat').textContent=msg;$('app').hidden=false;draw()}
+function offline(){
+  if(ready)return;
+  try{const d=JSON.parse(localStorage.getItem(KEY));if(valid(d))state=copy(d)}catch(e){}
+  show('Données enregistrées sur ce téléphone.');
+}
+offline();
+navigator.storage?.persist?.();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+$('exporter').onclick=()=>{
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(copy(state))],{type:'application/json'}));
+  a.download='mon-budget-'+new Date().toISOString().slice(0,10)+'.json';
+  a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+$('importer').onchange=async e=>{
+  const f=e.target.files[0]; if(!f)return;
+  try{
+    const d=JSON.parse(await f.text());
+    if(!valid(d))throw 0;
+    if(confirm('Remplacer les données actuelles par cette sauvegarde ?')){state=copy(d);local();draw();$('etat').textContent='Sauvegarde restaurée.'}
+  }catch(err){$('etat').textContent='Ce fichier n’est pas une sauvegarde valide.'}
+  e.target.value='';
+};
+</script>
+</body>
+</html>
