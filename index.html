@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
 <title>Mon budget</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1f6f4a">
@@ -24,7 +24,10 @@ nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bo
 .row input,select,.field input,.hist input{min-width:0;width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 7px}.row input.num{text-align:end}
 .unit{border:1px solid var(--acc);border-radius:10px;background:none;color:var(--acc);font-weight:700;padding:0;overflow:hidden;font-size:.9rem}.del{padding:0;border:0;background:none;color:var(--mute);font-size:1.3rem}
 .inv{border-top:1px solid var(--line);margin-top:14px;padding-top:6px}.inv .top{display:flex;gap:6px}.inv .top input{flex:1}.inv .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px;align-items:end}.inv label{font-size:.75rem;color:var(--mute)}.inv input{width:100%;min-width:0;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 7px}.inv .freq{margin-bottom:4px}
-.freq{display:grid;grid-template-columns:1fr 1fr;margin:6px 0 14px;border:1px solid var(--line);border-radius:10px;overflow:hidden}.freq button{border:0;background:none;color:var(--mute);padding:7px 4px;font-size:.85rem;min-width:0}.freq button[aria-pressed=true]{background:var(--acc);color:var(--on);font-weight:700}.freq button[aria-pressed=true]:last-child{background:#f2a600;color:#17211b}
+.card>h2{cursor:pointer;flex-wrap:nowrap;align-items:center;justify-content:flex-start;margin:0}.card>h2>span:nth-child(2){margin-inline-start:auto}.card>h2::after{content:"▾";color:var(--acc);margin-inline-start:auto;font-size:1.2rem}.card>h2:has(span:nth-child(2))::after{margin-inline-start:0}.card>h2>span{min-width:0}.card>h2>span:nth-child(2){font-size:.92rem;text-align:end}.card:not(.closed)>h2{margin-bottom:8px}.card.closed>:not(h2){display:none!important}.card.closed>h2::after{content:"▸"}
+.spent{display:flex;gap:8px;align-items:center;margin:6px 0 2px;font-size:.9rem}.spent input{width:100px;min-width:0;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px;text-align:end}.spent b{flex:1;min-width:0;text-align:end}
+.part{margin-bottom:14px}
+.freq{display:grid;grid-template-columns:1fr 1fr;margin:6px 0 14px;border:1px solid var(--line);border-radius:10px;overflow:hidden}.freq button{border:0;background:none;color:var(--mute);padding:7px 4px;font-size:.85rem;min-width:0}.freq button[aria-pressed=true]{background:var(--acc);color:var(--on);font-weight:700}.freq.one button[aria-pressed=true]:last-child{background:#f2a600;color:#17211b}
 .info{font-size:.85rem;color:var(--mute);margin:3px 2px 0}.bad{color:var(--bad);font-weight:600}
 [data-add]::before,#add-inv::before{content:"+ "}
 .add{margin-top:10px;width:100%;padding:10px;border-radius:10px;border:1px dashed var(--acc);background:none;color:var(--acc);font-weight:600}
@@ -34,6 +37,13 @@ nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-bo
 .hist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 30px;gap:6px;margin-top:6px;align-items:end}.hist b{grid-column:1/-1;margin-top:8px}.hist label{font-size:.75rem;color:var(--mute);min-width:0}
 .tip{font-size:.85rem;margin-top:8px;min-height:2.6em}
 dialog{border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);width:min(440px,92vw);padding:18px}dialog::backdrop{background:rgba(0,0,0,.55)}dialog p{font-size:1.1rem}
+main{padding-bottom:110px}
+.tabs{position:fixed;inset-inline:0;bottom:0;z-index:5;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:4px 4px calc(4px + env(safe-area-inset-bottom))}.tabs button{border:0;background:none;color:var(--mute);font-size:.68rem;padding:4px 1px;min-width:0;border-radius:10px}.tabs button i{display:block;font-style:normal;font-size:1.25rem}.tabs button[aria-pressed=true]{background:var(--acc);color:var(--on);font-weight:700}
+.mbar{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px;margin-top:10px}.mbar button{border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:1.3rem}.mbar select{font-weight:700;text-align:center}
+#ok{position:fixed;z-index:9;inset-inline:14px;bottom:10px;max-width:490px;margin:auto;padding:13px;border:0;border-radius:14px;background:var(--acc);color:var(--on);font-weight:700;box-shadow:0 3px 14px #0005}
+#toast{position:fixed;z-index:10;top:12px;left:0;right:0;margin:auto;width:fit-content;background:var(--ink);color:var(--bg);border-radius:99px;padding:9px 16px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s;max-width:92vw}#toast.on{opacity:1}
+body.typing .tabs{display:none}input.flash{border-color:var(--good)!important;box-shadow:0 0 0 2px var(--good)}
+.mrow{display:flex;gap:8px;align-items:center;border-top:1px solid var(--line);padding:8px 0}.mrow div{flex:1;min-width:0}.big{font-size:1.7rem;display:block}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -43,49 +53,58 @@ dialog{border:1px solid var(--line);border-radius:18px;background:var(--card);co
 <div id="etat" role="status"></div>
 <section class="card" id="reglages" hidden style="margin-top:8px">
 <label class="field"><span data-t="language"></span><select id="lang"></select></label>
-<label class="field"><span data-t="currency"></span><select id="cur"></select></label><div class="info" data-t="curNote"></div></section>
-<section class="hero"><span data-t="left"></span><b id="reste"></b><div class="bar"><i id="barre"></i></div><span id="resume"></span></section>
-<nav><button data-tab="budget" data-t="tabB" aria-pressed="true"></button><button data-tab="graph" data-t="tabG"></button><button data-tab="evo" data-t="tabE"></button><button data-tab="proj" data-t="tabP"></button></nav>
+<label class="field"><span data-t="currency"></span><select id="cur"></select></label><div class="info" data-t="curNote"></div>
+<h2 data-t="backup" style="margin-top:14px"></h2><div class="info" data-t="backupHelp"></div><button class="add" id="exporter" data-t="download"></button><label class="field"><span data-t="restore"></span><input type="file" id="importer" accept=".json,application/json"></label></section>
+<div class="mbar" id="mbar"><button id="m-prev">‹</button><select id="m-sel"></select><button id="m-next">›</button></div>
+<section class="hero" id="hero"><span data-t="left"></span><b id="reste"></b><div class="bar"><i id="barre"></i></div><span id="resume"></span></section>
 <div id="t-budget">
-<section class="card"><h2 data-t="solde"></h2><input id="solde" inputmode="text" style="width:100%;padding:9px;background:var(--card);border:1px solid var(--line);border-radius:10px" placeholder="0"><div class="info" id="solde-v"></div><div class="info" data-t="soldeHelp"></div></section>
 <div class="info" data-t="oneHelp" style="margin-bottom:8px"></div>
 <section class="card"><h2><span data-t="rev"></span><span id="tr"></span></h2><div id="revenus"></div><button class="add" data-add="revenus" data-t="addRev"></button></section>
 <section class="card"><h2><span data-t="fix"></span><span id="tf"></span></h2><div id="frais"></div><button class="add" data-add="frais" data-t="addFix"></button></section>
-<button class="add" id="vider" data-t="clearOne" style="margin:0 0 14px" hidden></button>
-<section class="card"><h2><span data-t="split"></span><span id="tp"></span></h2><div id="parts"></div><div class="info" id="alerte"></div><button class="add" data-add="parts" data-t="addPart"></button></section>
-<section class="card"><h2 data-t="backup"></h2><div class="info" data-t="backupHelp"></div><button class="add" id="exporter" data-t="download"></button><label class="field"><span data-t="restore"></span><input type="file" id="importer" accept=".json,application/json"></label></section>
+<section class="card"><h2><span data-t="split"></span><span id="tp"></span></h2><div class="info" data-t="envHelp"></div><div id="parts"></div><div class="info" id="alerte"></div><button class="add" data-add="parts" data-t="addEnv"></button><button class="add" data-add="sav" data-t="addSav"></button></section>
+<button class="add" id="apply" data-t="applyNext" style="margin:0 0 10px"></button><button class="add" id="delm" data-t="delMonth" style="margin:0 0 14px;color:var(--bad);border-color:var(--bad)"></button>
 </div>
-<div id="t-graph" hidden><section class="card"><select id="vue"><option value="all" data-t="vAll"></option><option value="frais" data-t="vFix"></option><option value="rev" data-t="vRev"></option><option value="parts" data-t="vSplit"></option></select>
-<div class="seg"><button id="g-rond" data-t="pie" aria-pressed="true"></button><button id="g-barres" data-t="bars" aria-pressed="false"></button></div><div id="chart"></div></section></div>
+<div id="t-money" hidden>
+<section class="card"><h2 data-t="cashTitle"></h2><b class="big" id="cash"></b><div id="inv-now"></div><button class="add" id="b-move" data-t="transfer"></button></section>
+<section class="card"><h2 data-t="solde"></h2><div class="field" style="margin:0"><input id="solde" inputmode="text" placeholder="0"></div><div class="info" id="solde-v"></div><div class="info" data-t="startHelp"></div></section>
+<section class="card"><h2 data-t="invTitle"></h2><div id="inv"></div><button class="add" id="add-inv" data-t="addInv"></button><div class="info" data-t="invNote"></div></section>
+<section class="card"><h2 data-t="trList"></h2><div id="trlist"></div></section>
+</div>
+<div id="t-graph" hidden><section class="card"><h2 data-t="tabG"></h2><select id="vue"><option value="all" data-t="vAll"></option><option value="frais" data-t="vFix"></option><option value="rev" data-t="vRev"></option><option value="parts" data-t="vSplit"></option></select>
+<div class="seg"><button id="g-rond" data-t="pie" aria-pressed="true"></button><button id="g-barres" data-t="bars" aria-pressed="false"></button></div><div id="chart"></div></section>
+<section class="card"><h2 data-t="pvs"></h2><div id="pvs"></div></section></div>
 <div id="t-evo" hidden>
 <section class="card"><h2 data-t="curve"></h2><div id="courbe"></div></section>
-<section class="card"><h2 data-t="months"></h2><label class="field"><span data-t="month"></span><input type="month" id="mois"></label><button class="add" id="garder" data-t="keep"></button><div class="info" data-t="pastHelp"></div><div id="histo"></div></section>
+<section class="card"><h2 data-t="months"></h2><div class="info" data-t="monthsHelp"></div><div id="histo"></div><label class="field"><span data-t="month"></span><input type="month" id="mois"></label><button class="add" id="addm" data-t="addMonth"></button></section>
 </div>
 <div id="t-proj" hidden><section class="card"><h2 data-t="proj"></h2>
 <label class="field"><span data-t="monthly"></span><select id="p-base"></select></label><div class="info" id="p-depart"></div>
 <label class="field"><span data-t="rate"></span><input id="p-rate" inputmode="decimal" placeholder="0"></label>
 <label class="field"><span data-t="duration"></span><select id="p-dur"><option value="6" data-t="m6"></option><option value="12" data-t="y1"></option><option value="24" data-t="y2"></option><option value="60" data-t="y5"></option><option value="120" data-t="y10"></option></select></label>
-<div id="p-res"></div><div id="p-chart"></div><div class="info" data-t="projNote"></div></section>
-<section class="card"><h2 data-t="invTitle"></h2><div class="info" data-t="invHelp"></div><div id="inv-now"></div><div id="inv"></div><button class="add" id="add-inv" data-t="addInv"></button><div class="info" data-t="invNote"></div></section></div>
+<div id="p-res"></div><div id="p-chart"></div><div class="info" data-t="projNote"></div></section></div>
 </main>
+<nav class="tabs"><button data-tab="budget" aria-pressed="true"><i>🧾</i><span data-t="tabB"></span></button><button data-tab="money" aria-pressed="false"><i>💰</i><span data-t="tabI"></span></button><button data-tab="graph" aria-pressed="false"><i>📊</i><span data-t="tabG"></span></button><button data-tab="evo" aria-pressed="false"><i>📈</i><span data-t="tabE"></span></button><button data-tab="proj" aria-pressed="false"><i>🔮</i><span data-t="tabP"></span></button></nav>
+<button id="ok" hidden></button><div id="toast" role="status"></div>
+<dialog id="setup"><h2 data-t="title"></h2><p data-t="welcome"></p><label class="field"><span data-t="language"></span><select id="s-lang"></select></label><label class="field"><span data-t="currency"></span><select id="s-cur"></select></label><button class="add" id="s-go" data-t="startApp"></button></dialog>
+<dialog id="move"><h2 data-t="transfer"></h2><label class="field"><span data-t="from"></span><select id="mv-from"></select></label><label class="field"><span data-t="to"></span><select id="mv-to"></select></label><label class="field"><span data-t="amountL"></span><input id="mv-amt" inputmode="decimal" placeholder="0"></label><div class="info bad" id="mv-err"></div><button class="add" id="mv-ok" data-t="validate"></button><button class="add" id="mv-no" data-t="cancel"></button></dialog>
 <dialog id="conseil"><h2 data-t="tipTitle"></h2><p id="c-texte"></p><div class="info" data-t="tipNote"></div>
 <button class="add" id="c-close" data-t="close"></button><div class="seg"><button id="c-week" data-t="week"></button><button id="c-month" data-t="hideMonth"></button></div></dialog>
 <script>
 // Ordre des clés : voir K
-const K='title saved saveFail left hint overdraw summary tabB tabG tabE tabP solde soldeHelp rev addRev fix addFix split addPart name noname ofRev ofRest needRest needRev allDone toSplit over backup backupHelp download restore confirmRestore restored badFile vAll vFix vRev vSplit pie bars total noData unalloc others curve noMonth months month keep kept pastHelp income expenses aside rest cumul proj monthly allRest part avg startUsed rate duration m6 y1 y2 y5 y10 estimate interest withI withoutI projNote settings language currency curNote tipTitle close week hideMonth tipNote del salary rent power phone insurance transport food savings leisure misc recurring oneoff oneHelp clearOne excluded stayPos stayNeg turnNeg turnPos invTitle invHelp addInv invNow invMonthly invYield counted notCounted noInv withInv today cashNeg invNote'.split(' ');
+const K='title saved saveFail left hint overdraw summary tabB tabG tabE tabP solde soldeHelp rev addRev fix addFix split addPart name noname ofRev ofRest needRest needRev allDone toSplit over backup backupHelp download restore confirmRestore restored badFile vAll vFix vRev vSplit pie bars total noData unalloc others curve noMonth months month keep kept pastHelp income expenses aside rest cumul proj monthly allRest part avg startUsed rate duration m6 y1 y2 y5 y10 estimate interest withI withoutI projNote settings language currency curNote tipTitle close week hideMonth tipNote del salary rent power phone insurance transport food savings leisure misc recurring oneoff oneHelp clearOne excluded stayPos stayNeg turnNeg turnPos invTitle invHelp addInv invNow invMonthly invYield counted notCounted noInv withInv today cashNeg invNote welcome startApp validate newMonth delMonth applyNext applied openM tabI cashTitle transfer from to amountL cancel trList tooMuch spend moved startHelp monthsHelp invStart addMonth spent leftEnv overEnv carry addEnv addSav goesSav envHelp pvs avail'.split(' ');
 const L={
-fr:['Mon budget','Enregistré sur ce téléphone.','Impossible d’enregistrer sur ce téléphone.','Il me reste ce mois','Saisissez vos revenus pour commencer.','Attention : vos frais dépassent vos revenus.','{a} de vos revenus · frais : {b}','Budget','Graphiques','Évolution','Projection','Solde de départ','L’argent que vous avez déjà. Il n’est compté qu’une seule fois.','Revenus','Ajouter un revenu','Frais obligatoires','Ajouter un frais','Répartir le reste','Ajouter une part','Nom','Sans nom','{a} des revenus','{a} du reste','Il faut d’abord un reste à répartir.','Saisissez d’abord vos revenus.','Tout le reste est réparti.','Il reste à répartir : {a}','Vous dépassez de {a}','Sauvegarde','Vos données restent seulement sur ce téléphone. Gardez-en une copie.','Télécharger une sauvegarde','Restaurer une sauvegarde','Remplacer les données actuelles par cette sauvegarde ?','Sauvegarde restaurée.','Ce fichier n’est pas une sauvegarde valide.','Où vont mes revenus','Détail des frais','Sources de revenus','Répartition du reste','Graphique rond','Barres','Total','Saisissez des montants dans l’onglet Budget.','Non réparti','Autres','Courbe dans le temps','Enregistrez un premier mois ci-dessous.','Mes mois','Mois','Enregistrer ce mois','Mois enregistré ✓','Pour un mois passé, enregistrez-le puis corrigez ses montants.','Revenus','Frais','Mis de côté','Reste','Argent de côté cumulé','Projection','Montant mis de côté chaque mois','Tout le reste','Part « {a} »','Moyenne mise de côté','Départ : {a} (solde de départ, onglet Budget)','Intérêt annuel (%), facultatif','Durée','6 mois','1 an','2 ans','5 ans','10 ans','Total estimé en {a}','dont intérêts : {a}','Avec intérêts','Sans intérêts','Estimation à montant constant, hors inflation et imprévus.','Réglages','Langue','Devise','Changer de devise ne convertit pas les montants.','Conseil du jour','Fermer','Masquer 1 semaine','Masquer 1 mois','Information générale, pas un conseil financier personnalisé.','Supprimer','Salaire','Loyer','Électricité / gaz','Téléphone / internet','Assurances','Transport','Courses','Épargne','Loisirs','Imprévus','Régulier','Ponctuel','Un ponctuel compte ce mois-ci, mais pas dans les projections.','Retirer les ponctuels','Ponctuels non comptés : {a}','Reste positif sur toute la période','Reste négatif sur toute la période','Devient négatif en {a}','Devient positif en {a}','Mes placements','Le solde de départ est l’argent non placé. Les versements sont pris sur ce que vous mettez de côté.','Ajouter un placement','Montant placé','Versement par mois','Rendement %/an','Compté','Non compté','Sans placements','Avec placements comptés','Aujourd’hui','Argent non placé insuffisant à partir de {a}','Le rendement est votre hypothèse : il n’est pas garanti et une perte est possible.'],
-en:['My budget','Saved on this phone.','Could not save on this phone.','Left this month','Enter your income to start.','Warning: your costs exceed your income.','{a} of your income · costs: {b}','Budget','Charts','History','Forecast','Starting balance','Money you already have. Counted only once.','Income','Add income','Fixed costs','Add a cost','Split what is left','Add a share','Name','Unnamed','{a} of income','{a} of remainder','You need money left to split first.','Enter your income first.','Everything left is allocated.','Still to allocate: {a}','Over by {a}','Backup','Your data stays only on this phone. Keep a copy.','Download a backup','Restore a backup','Replace current data with this backup?','Backup restored.','This file is not a valid backup.','Where my income goes','Fixed costs detail','Income sources','Split of the remainder','Pie chart','Bars','Total','Enter amounts in the Budget tab.','Unallocated','Other','Over time','Save a first month below.','My months','Month','Save this month','Month saved ✓','For a past month, save it then correct its amounts.','Income','Costs','Set aside','Left','Total set aside','Forecast','Amount set aside each month','Everything left','Share “{a}”','Average set aside','Start: {a} (starting balance, Budget tab)','Annual interest (%), optional','Duration','6 months','1 year','2 years','5 years','10 years','Estimated total in {a}','including interest: {a}','With interest','Without interest','Estimate with a constant amount, excluding inflation and surprises.','Settings','Language','Currency','Changing currency does not convert amounts.','Tip of the day','Close','Hide 1 week','Hide 1 month','General information, not personal financial advice.','Delete','Salary','Rent','Electricity / gas','Phone / internet','Insurance','Transport','Groceries','Savings','Leisure','Unexpected','Recurring','One-off','One-off items count this month but not in the forecast.','Remove one-off items','One-off items excluded: {a}','Stays positive for the whole period','Stays negative for the whole period','Turns negative in {a}','Turns positive in {a}','My investments','The starting balance is money not invested. Payments are taken from what you set aside.','Add an investment','Amount invested','Monthly payment','Return %/year','Counted','Not counted','Without investments','With counted investments','Today','Uninvested money runs short from {a}','The return is your assumption: it is not guaranteed and losses are possible.'],
-es:['Mi presupuesto','Guardado en este teléfono.','No se pudo guardar en este teléfono.','Me queda este mes','Introduce tus ingresos para empezar.','Atención: tus gastos superan tus ingresos.','{a} de tus ingresos · gastos: {b}','Presupuesto','Gráficos','Evolución','Previsión','Saldo inicial','El dinero que ya tienes. Solo se cuenta una vez.','Ingresos','Añadir ingreso','Gastos fijos','Añadir gasto','Repartir el resto','Añadir parte','Nombre','Sin nombre','{a} de los ingresos','{a} del resto','Primero debe quedar dinero para repartir.','Introduce primero tus ingresos.','Todo el resto está repartido.','Falta por repartir: {a}','Te pasas en {a}','Copia de seguridad','Tus datos solo están en este teléfono. Guarda una copia.','Descargar copia','Restaurar copia','¿Sustituir los datos actuales por esta copia?','Copia restaurada.','Este archivo no es una copia válida.','A dónde van mis ingresos','Detalle de gastos','Fuentes de ingresos','Reparto del resto','Circular','Barras','Total','Introduce importes en Presupuesto.','Sin repartir','Otros','Curva en el tiempo','Guarda un primer mes abajo.','Mis meses','Mes','Guardar este mes','Mes guardado ✓','Para un mes pasado, guárdalo y corrige sus importes.','Ingresos','Gastos','Apartado','Resto','Ahorro acumulado','Previsión','Cantidad apartada cada mes','Todo el resto','Parte «{a}»','Media apartada','Inicio: {a} (saldo inicial, en Presupuesto)','Interés anual (%), opcional','Duración','6 meses','1 año','2 años','5 años','10 años','Total estimado en {a}','intereses incluidos: {a}','Con intereses','Sin intereses','Estimación con importe constante, sin inflación ni imprevistos.','Ajustes','Idioma','Moneda','Cambiar la moneda no convierte los importes.','Consejo del día','Cerrar','Ocultar 1 semana','Ocultar 1 mes','Información general, no asesoramiento financiero personal.','Eliminar','Salario','Alquiler','Luz / gas','Teléfono / internet','Seguros','Transporte','Compras','Ahorro','Ocio','Imprevistos','Habitual','Puntual','Lo puntual cuenta este mes, pero no en la previsión.','Quitar los puntuales','Puntuales no incluidos: {a}','Se mantiene positivo todo el periodo','Sigue negativo todo el periodo','Pasa a negativo en {a}','Pasa a positivo en {a}','Mis inversiones','El saldo inicial es el dinero no invertido. Las aportaciones salen de lo que apartas.','Añadir inversión','Importe invertido','Aportación mensual','Rentabilidad %/año','Contada','No contada','Sin inversiones','Con inversiones contadas','Hoy','El dinero no invertido no alcanza desde {a}','La rentabilidad es tu suposición: no está garantizada y puede haber pérdidas.'],
-de:['Mein Budget','Auf diesem Handy gespeichert.','Speichern auf diesem Handy nicht möglich.','Diesen Monat übrig','Gib zuerst deine Einnahmen ein.','Achtung: Fixkosten übersteigen die Einnahmen.','{a} der Einnahmen · Fixkosten: {b}','Budget','Grafiken','Verlauf','Prognose','Startguthaben','Geld, das du schon hast. Es zählt nur einmal.','Einnahmen','Einnahme hinzufügen','Fixkosten','Kosten hinzufügen','Rest aufteilen','Anteil hinzufügen','Name','Ohne Namen','{a} der Einnahmen','{a} vom Rest','Zuerst muss etwas übrig bleiben.','Gib zuerst deine Einnahmen ein.','Der Rest ist vollständig verteilt.','Noch zu verteilen: {a}','Um {a} überschritten','Sicherung','Deine Daten liegen nur auf diesem Handy. Behalte eine Kopie.','Sicherung herunterladen','Sicherung wiederherstellen','Aktuelle Daten durch diese Sicherung ersetzen?','Sicherung wiederhergestellt.','Diese Datei ist keine gültige Sicherung.','Wohin meine Einnahmen gehen','Fixkosten im Detail','Einnahmequellen','Aufteilung des Rests','Kreis','Balken','Summe','Trage Beträge unter Budget ein.','Nicht verteilt','Sonstige','Verlauf über die Zeit','Speichere unten einen ersten Monat.','Meine Monate','Monat','Monat speichern','Monat gespeichert ✓','Vergangenen Monat speichern und dann korrigieren.','Einnahmen','Kosten','Zurückgelegt','Rest','Angespart insgesamt','Prognose','Monatlich zurückgelegt','Der ganze Rest','Anteil „{a}“','Durchschnitt zurückgelegt','Start: {a} (Startguthaben, unter Budget)','Jahreszins (%), optional','Dauer','6 Monate','1 Jahr','2 Jahre','5 Jahre','10 Jahre','Geschätzt im {a}','davon Zinsen: {a}','Mit Zinsen','Ohne Zinsen','Schätzung mit festem Betrag, ohne Inflation und Unvorhergesehenes.','Einstellungen','Sprache','Währung','Ein Währungswechsel rechnet Beträge nicht um.','Tipp des Tages','Schließen','1 Woche ausblenden','1 Monat ausblenden','Allgemeine Information, keine persönliche Finanzberatung.','Löschen','Gehalt','Miete','Strom / Gas','Telefon / Internet','Versicherungen','Verkehr','Einkäufe','Sparen','Freizeit','Unvorhergesehenes','Regelmäßig','Einmalig','Einmaliges zählt diesen Monat, aber nicht in der Prognose.','Einmalige entfernen','Einmaliges nicht gezählt: {a}','Bleibt im ganzen Zeitraum positiv','Bleibt im ganzen Zeitraum negativ','Wird negativ im {a}','Wird positiv im {a}','Meine Anlagen','Das Startguthaben ist nicht angelegtes Geld. Einzahlungen kommen aus dem Zurückgelegten.','Anlage hinzufügen','Angelegter Betrag','Monatliche Rate','Rendite %/Jahr','Gezählt','Nicht gezählt','Ohne Anlagen','Mit gezählten Anlagen','Heute','Nicht angelegtes Geld reicht ab {a} nicht','Die Rendite ist deine Annahme: nicht garantiert, Verluste sind möglich.'],
-it:['Il mio budget','Salvato su questo telefono.','Impossibile salvare su questo telefono.','Mi resta questo mese','Inserisci le entrate per iniziare.','Attenzione: le spese superano le entrate.','{a} delle entrate · spese: {b}','Budget','Grafici','Andamento','Previsione','Saldo iniziale','I soldi che hai già. Contati una sola volta.','Entrate','Aggiungi entrata','Spese fisse','Aggiungi spesa','Dividi il resto','Aggiungi quota','Nome','Senza nome','{a} delle entrate','{a} del resto','Serve prima un resto da dividere.','Inserisci prima le entrate.','Tutto il resto è distribuito.','Da distribuire: {a}','Superi di {a}','Backup','I dati restano solo su questo telefono. Conservane una copia.','Scarica un backup','Ripristina un backup','Sostituire i dati attuali con questo backup?','Backup ripristinato.','Questo file non è un backup valido.','Dove vanno le entrate','Dettaglio spese','Fonti di entrata','Divisione del resto','A torta','Barre','Totale','Inserisci importi in Budget.','Non distribuito','Altro','Andamento nel tempo','Salva un primo mese qui sotto.','I miei mesi','Mese','Salva questo mese','Mese salvato ✓','Per un mese passato, salvalo e correggi gli importi.','Entrate','Spese','Accantonato','Resto','Totale accantonato','Previsione','Importo accantonato ogni mese','Tutto il resto','Quota «{a}»','Media accantonata','Partenza: {a} (saldo iniziale, in Budget)','Interesse annuo (%), facoltativo','Durata','6 mesi','1 anno','2 anni','5 anni','10 anni','Totale stimato a {a}','di cui interessi: {a}','Con interessi','Senza interessi','Stima a importo costante, senza inflazione né imprevisti.','Impostazioni','Lingua','Valuta','Cambiare valuta non converte gli importi.','Consiglio del giorno','Chiudi','Nascondi 1 settimana','Nascondi 1 mese','Informazioni generali, non consulenza finanziaria personale.','Elimina','Stipendio','Affitto','Luce / gas','Telefono / internet','Assicurazioni','Trasporti','Spesa','Risparmio','Svago','Imprevisti','Ricorrente','Occasionale','Le voci occasionali contano questo mese, non nella previsione.','Rimuovi le occasionali','Occasionali escluse: {a}','Resta positivo per tutto il periodo','Resta negativo per tutto il periodo','Diventa negativo a {a}','Diventa positivo a {a}','I miei investimenti','Il saldo iniziale è il denaro non investito. I versamenti escono da quanto accantoni.','Aggiungi investimento','Importo investito','Versamento mensile','Rendimento %/anno','Contato','Non contato','Senza investimenti','Con investimenti contati','Oggi','Il denaro non investito non basta da {a}','Il rendimento è una tua ipotesi: non è garantito e sono possibili perdite.'],
-pt:['O meu orçamento','Guardado neste telemóvel.','Não foi possível guardar neste telemóvel.','Sobra este mês','Introduza os rendimentos para começar.','Atenção: as despesas excedem os rendimentos.','{a} dos rendimentos · despesas: {b}','Orçamento','Gráficos','Evolução','Projeção','Saldo inicial','O dinheiro que já tem. Conta apenas uma vez.','Rendimentos','Adicionar rendimento','Despesas fixas','Adicionar despesa','Dividir o resto','Adicionar parte','Nome','Sem nome','{a} dos rendimentos','{a} do resto','É preciso ter um resto para dividir.','Introduza primeiro os rendimentos.','Todo o resto está distribuído.','Falta distribuir: {a}','Excede em {a}','Cópia de segurança','Os dados ficam só neste telemóvel. Guarde uma cópia.','Descarregar cópia','Restaurar cópia','Substituir os dados atuais por esta cópia?','Cópia restaurada.','Este ficheiro não é uma cópia válida.','Para onde vai o dinheiro','Detalhe das despesas','Fontes de rendimento','Divisão do resto','Circular','Barras','Total','Introduza valores em Orçamento.','Não distribuído','Outros','Curva no tempo','Guarde um primeiro mês abaixo.','Os meus meses','Mês','Guardar este mês','Mês guardado ✓','Para um mês passado, guarde-o e corrija os valores.','Rendimentos','Despesas','Posto de lado','Resto','Poupança acumulada','Projeção','Valor posto de lado por mês','Todo o resto','Parte «{a}»','Média posta de lado','Início: {a} (saldo inicial, em Orçamento)','Juro anual (%), opcional','Duração','6 meses','1 ano','2 anos','5 anos','10 anos','Total estimado em {a}','juros incluídos: {a}','Com juros','Sem juros','Estimativa com valor constante, sem inflação nem imprevistos.','Definições','Idioma','Moeda','Mudar de moeda não converte os valores.','Conselho do dia','Fechar','Ocultar 1 semana','Ocultar 1 mês','Informação geral, não é aconselhamento financeiro pessoal.','Eliminar','Salário','Renda','Luz / gás','Telefone / internet','Seguros','Transportes','Compras','Poupança','Lazer','Imprevistos','Regular','Pontual','O pontual conta este mês, mas não na projeção.','Remover os pontuais','Pontuais não incluídos: {a}','Mantém-se positivo em todo o período','Mantém-se negativo em todo o período','Fica negativo em {a}','Fica positivo em {a}','Os meus investimentos','O saldo inicial é o dinheiro não investido. Os reforços saem do que põe de lado.','Adicionar investimento','Valor investido','Reforço mensal','Retorno %/ano','Contado','Não contado','Sem investimentos','Com investimentos contados','Hoje','Dinheiro não investido insuficiente desde {a}','O retorno é uma hipótese sua: não é garantido e pode haver perdas.'],
-nl:['Mijn budget','Opgeslagen op deze telefoon.','Opslaan op deze telefoon lukt niet.','Deze maand over','Vul je inkomsten in om te beginnen.','Let op: je vaste lasten zijn hoger dan je inkomsten.','{a} van je inkomsten · lasten: {b}','Budget','Grafieken','Verloop','Prognose','Beginsaldo','Geld dat je al hebt. Telt maar één keer.','Inkomsten','Inkomst toevoegen','Vaste lasten','Last toevoegen','Rest verdelen','Deel toevoegen','Naam','Naamloos','{a} van inkomsten','{a} van de rest','Er moet eerst geld overblijven.','Vul eerst je inkomsten in.','Alles is verdeeld.','Nog te verdelen: {a}','{a} te veel','Back-up','Je gegevens staan alleen op deze telefoon. Bewaar een kopie.','Back-up downloaden','Back-up terugzetten','Huidige gegevens vervangen door deze back-up?','Back-up teruggezet.','Dit bestand is geen geldige back-up.','Waar mijn geld heen gaat','Details vaste lasten','Inkomstenbronnen','Verdeling van de rest','Cirkel','Staven','Totaal','Vul bedragen in bij Budget.','Niet verdeeld','Overig','Verloop in de tijd','Sla hieronder een eerste maand op.','Mijn maanden','Maand','Deze maand opslaan','Maand opgeslagen ✓','Sla een vorige maand op en corrigeer de bedragen.','Inkomsten','Lasten','Opzij gezet','Rest','Totaal gespaard','Prognose','Bedrag opzij per maand','De hele rest','Deel “{a}”','Gemiddeld opzij','Start: {a} (beginsaldo, bij Budget)','Jaarrente (%), optioneel','Looptijd','6 maanden','1 jaar','2 jaar','5 jaar','10 jaar','Geschat totaal in {a}','waarvan rente: {a}','Met rente','Zonder rente','Schatting met vast bedrag, zonder inflatie en tegenvallers.','Instellingen','Taal','Valuta','Van valuta wisselen rekent bedragen niet om.','Tip van de dag','Sluiten','1 week verbergen','1 maand verbergen','Algemene informatie, geen persoonlijk financieel advies.','Verwijderen','Salaris','Huur','Stroom / gas','Telefoon / internet','Verzekeringen','Vervoer','Boodschappen','Sparen','Vrije tijd','Onvoorzien','Terugkerend','Eenmalig','Eenmalige posten tellen deze maand, niet in de prognose.','Eenmalige posten wissen','Eenmalig niet meegeteld: {a}','Blijft de hele periode positief','Blijft de hele periode negatief','Wordt negatief in {a}','Wordt positief in {a}','Mijn beleggingen','Het beginsaldo is niet belegd geld. Inleg komt uit wat je opzij zet.','Belegging toevoegen','Belegd bedrag','Inleg per maand','Rendement %/jaar','Meegeteld','Niet meegeteld','Zonder beleggingen','Met meegetelde beleggingen','Vandaag','Niet-belegd geld schiet tekort vanaf {a}','Het rendement is jouw aanname: niet gegarandeerd en verlies is mogelijk.'],
-ru:['Мой бюджет','Сохранено на этом телефоне.','Не удалось сохранить на телефоне.','Остаток за месяц','Введите доходы, чтобы начать.','Внимание: расходы превышают доходы.','{a} от доходов · расходы: {b}','Бюджет','Графики','Динамика','Прогноз','Начальный остаток','Деньги, которые уже есть. Учитываются один раз.','Доходы','Добавить доход','Обязательные расходы','Добавить расход','Распределить остаток','Добавить долю','Название','Без названия','{a} доходов','{a} остатка','Сначала нужен остаток.','Сначала введите доходы.','Весь остаток распределён.','Осталось распределить: {a}','Превышение на {a}','Резервная копия','Данные хранятся только на этом телефоне. Сделайте копию.','Скачать копию','Восстановить копию','Заменить текущие данные этой копией?','Копия восстановлена.','Это не файл резервной копии.','Куда уходят доходы','Расходы подробно','Источники дохода','Распределение остатка','Круг','Столбцы','Итого','Введите суммы во вкладке «Бюджет».','Не распределено','Прочее','График по времени','Сохраните первый месяц ниже.','Мои месяцы','Месяц','Сохранить месяц','Месяц сохранён ✓','Прошлый месяц: сохраните и исправьте суммы.','Доходы','Расходы','Отложено','Остаток','Всего накоплено','Прогноз','Откладываю в месяц','Весь остаток','Доля «{a}»','Среднее отложенное','Старт: {a} (начальный остаток, вкладка «Бюджет»)','Годовой процент (%), необязательно','Срок','6 месяцев','1 год','2 года','5 лет','10 лет','Прогноз на {a}','в том числе проценты: {a}','С процентами','Без процентов','Оценка при постоянной сумме, без инфляции и непредвиденного.','Настройки','Язык','Валюта','Смена валюты не пересчитывает суммы.','Совет дня','Закрыть','Скрыть на неделю','Скрыть на месяц','Общая информация, не личная финансовая консультация.','Удалить','Зарплата','Аренда','Электричество / газ','Телефон / интернет','Страховки','Транспорт','Продукты','Накопления','Досуг','Непредвиденное','Регулярно','Разово','Разовые учитываются в этом месяце, но не в прогнозе.','Убрать разовые','Разовые не учтены: {a}','Весь период в плюсе','Весь период в минусе','Уйдёт в минус: {a}','Выйдет в плюс: {a}','Мои вложения','Начальный остаток — это не вложенные деньги. Взносы берутся из отложенного.','Добавить вложение','Вложенная сумма','Взнос в месяц','Доходность %/год','Учитывать','Не учитывать','Без вложений','С учтёнными вложениями','Сегодня','Свободных денег не хватит с {a}','Доходность — ваше предположение: она не гарантирована, возможны убытки.'],
-tr:['Bütçem','Bu telefona kaydedildi.','Bu telefona kaydedilemedi.','Bu ay kalan','Başlamak için gelirinizi girin.','Dikkat: giderler geliri aşıyor.','Gelirin {a} kadarı · giderler: {b}','Bütçe','Grafikler','Geçmiş','Tahmin','Başlangıç bakiyesi','Elinizde olan para. Yalnızca bir kez sayılır.','Gelirler','Gelir ekle','Zorunlu giderler','Gider ekle','Kalanı paylaştır','Pay ekle','Ad','Adsız','gelirin {a}','kalanın {a}','Önce paylaştırılacak para kalmalı.','Önce gelirinizi girin.','Kalanın tamamı paylaştırıldı.','Paylaştırılacak: {a}','{a} aşıldı','Yedek','Verileriniz yalnızca bu telefonda. Bir kopya saklayın.','Yedek indir','Yedeği geri yükle','Mevcut veriler bu yedekle değiştirilsin mi?','Yedek yüklendi.','Bu dosya geçerli bir yedek değil.','Gelirim nereye gidiyor','Gider ayrıntıları','Gelir kaynakları','Kalanın paylaşımı','Pasta','Çubuk','Toplam','Bütçe sekmesine tutar girin.','Paylaştırılmamış','Diğer','Zaman grafiği','Aşağıdan ilk ayı kaydedin.','Aylarım','Ay','Bu ayı kaydet','Ay kaydedildi ✓','Geçmiş ayı kaydedip tutarlarını düzeltin.','Gelir','Gider','Kenara ayrılan','Kalan','Toplam birikim','Tahmin','Her ay kenara ayrılan','Kalanın tamamı','“{a}” payı','Ortalama ayrılan','Başlangıç: {a} (başlangıç bakiyesi, Bütçe sekmesi)','Yıllık faiz (%), isteğe bağlı','Süre','6 ay','1 yıl','2 yıl','5 yıl','10 yıl','{a} tahmini toplam','faiz dahil: {a}','Faizli','Faizsiz','Sabit tutarla tahmin; enflasyon ve sürprizler hariç.','Ayarlar','Dil','Para birimi','Para birimi değişince tutarlar çevrilmez.','Günün ipucu','Kapat','1 hafta gizle','1 ay gizle','Genel bilgidir, kişisel finans tavsiyesi değildir.','Sil','Maaş','Kira','Elektrik / gaz','Telefon / internet','Sigorta','Ulaşım','Market','Birikim','Eğlence','Beklenmedik','Düzenli','Tek seferlik','Tek seferlikler bu ay sayılır, tahminde sayılmaz.','Tek seferlikleri kaldır','Hariç tutulan tek seferlik: {a}','Tüm dönem boyunca artıda','Tüm dönem boyunca ekside','Eksiye düşme: {a}','Artıya geçme: {a}','Yatırımlarım','Başlangıç bakiyesi yatırılmamış paradır. Ödemeler ayırdığınız tutardan düşülür.','Yatırım ekle','Yatırılan tutar','Aylık ödeme','Getiri %/yıl','Sayılıyor','Sayılmıyor','Yatırımlar hariç','Sayılan yatırımlarla','Bugün','Yatırılmamış para {a} itibarıyla yetmiyor','Getiri sizin varsayımınızdır: garanti değildir, kayıp olabilir.'],
-ar:['ميزانيتي','تم الحفظ على هذا الهاتف.','تعذر الحفظ على هذا الهاتف.','المتبقي هذا الشهر','أدخل دخلك للبدء.','تنبيه: المصاريف أكبر من الدخل.','{a} من دخلك · المصاريف: {b}','الميزانية','الرسوم','التطور','التوقع','الرصيد الأولي','المال الذي تملكه الآن. يُحسب مرة واحدة فقط.','الدخل','إضافة دخل','المصاريف الإلزامية','إضافة مصروف','توزيع المتبقي','إضافة حصة','الاسم','بدون اسم','{a} من الدخل','{a} من المتبقي','يجب أن يتبقى مال للتوزيع أولاً.','أدخل دخلك أولاً.','تم توزيع كل المتبقي.','بقي للتوزيع: {a}','تجاوزت بمقدار {a}','نسخة احتياطية','بياناتك على هذا الهاتف فقط. احتفظ بنسخة.','تنزيل نسخة','استعادة نسخة','هل تستبدل البيانات الحالية بهذه النسخة؟','تمت استعادة النسخة.','هذا الملف ليس نسخة صالحة.','أين يذهب دخلي','تفاصيل المصاريف','مصادر الدخل','توزيع المتبقي','دائري','أعمدة','المجموع','أدخل المبالغ في تبويب الميزانية.','غير موزع','أخرى','المنحنى عبر الزمن','احفظ أول شهر أدناه.','أشهري','الشهر','حفظ هذا الشهر','تم حفظ الشهر ✓','لشهر سابق: احفظه ثم صحح مبالغه.','الدخل','المصاريف','المدخر','المتبقي','مجموع المدخرات','التوقع','المبلغ المدخر كل شهر','كل المتبقي','حصة «{a}»','متوسط المدخر','البداية: {a} (الرصيد الأولي)','الفائدة السنوية (%)، اختياري','المدة','6 أشهر','سنة','سنتان','5 سنوات','10 سنوات','المجموع المتوقع في {a}','منها فوائد: {a}','مع الفوائد','بدون فوائد','تقدير بمبلغ ثابت دون التضخم والطوارئ.','الإعدادات','اللغة','العملة','تغيير العملة لا يحوّل المبالغ.','نصيحة اليوم','إغلاق','إخفاء أسبوعاً','إخفاء شهراً','معلومات عامة وليست استشارة مالية شخصية.','حذف','الراتب','الإيجار','الكهرباء / الغاز','الهاتف / الإنترنت','التأمين','النقل','المشتريات','الادخار','الترفيه','الطوارئ','متكرر','لمرة واحدة','المبالغ لمرة واحدة تُحسب هذا الشهر فقط، لا في التوقع.','حذف المبالغ المؤقتة','غير محسوب في التوقع: {a}','يبقى موجباً طوال المدة','يبقى سالباً طوال المدة','يصبح سالباً في {a}','يصبح موجباً في {a}','استثماراتي','الرصيد الأولي هو المال غير المستثمر. الدفعات تؤخذ مما تدخره.','إضافة استثمار','المبلغ المستثمر','الدفعة الشهرية','العائد %/سنة','محسوب','غير محسوب','بدون الاستثمارات','مع الاستثمارات المحسوبة','اليوم','المال غير المستثمر لا يكفي ابتداءً من {a}','العائد افتراض منك: غير مضمون والخسارة ممكنة.'],
-zh:['我的预算','已保存在本手机。','无法保存到本手机。','本月结余','输入收入即可开始。','注意：固定支出超过收入。','占收入 {a} · 支出：{b}','预算','图表','历史','预测','初始余额','您现有的钱，只计算一次。','收入','添加收入','固定支出','添加支出','分配结余','添加项目','名称','未命名','占收入 {a}','占结余 {a}','需要先有结余才能分配。','请先输入收入。','结余已全部分配。','尚未分配：{a}','超出 {a}','备份','数据仅保存在本手机，请留存备份。','下载备份','恢复备份','用此备份替换当前数据？','备份已恢复。','该文件不是有效备份。','收入去向','支出明细','收入来源','结余分配','饼图','条形图','合计','请在“预算”中输入金额。','未分配','其他','时间曲线','请先在下方保存一个月。','月份记录','月份','保存本月','已保存 ✓','过去的月份：先保存，再修改金额。','收入','支出','存下','结余','累计存款','预测','每月存入金额','全部结余','项目“{a}”','平均存款','起点：{a}（初始余额）','年利率（%），可选','期限','6个月','1年','2年','5年','10年','{a} 预计总额','其中利息：{a}','含利息','不含利息','按固定金额估算，未计通胀和意外。','设置','语言','货币','切换货币不会换算金额。','每日提示','关闭','隐藏一周','隐藏一个月','仅为一般信息，非个人理财建议。','删除','工资','房租','水电燃气','电话/网络','保险','交通','日常采购','储蓄','娱乐','应急','固定','一次性','一次性项目计入本月，但不计入预测。','清除一次性项目','未计入的一次性项目：{a}','整个期间保持为正','整个期间为负','{a} 起变为负数','{a} 起转为正数','我的投资','初始余额指未投资的钱。每月投入从您存下的钱中扣除。','添加投资','已投金额','每月投入','年收益率 %','计入','不计入','不含投资','含计入的投资','今天','未投资资金从 {a} 起不足','收益率是您的假设，不作保证，可能亏损。'],
-ja:['家計簿','この端末に保存しました。','この端末に保存できません。','今月の残り','収入を入力して始めましょう。','注意：固定費が収入を超えています。','収入の{a} · 固定費：{b}','予算','グラフ','推移','予測','開始残高','今あるお金。一度だけ計算されます。','収入','収入を追加','固定費','固定費を追加','残りを配分','項目を追加','名前','名称なし','収入の{a}','残りの{a}','配分できる残りが必要です。','先に収入を入力してください。','残りはすべて配分済みです。','未配分：{a}','{a}超過','バックアップ','データはこの端末だけにあります。コピーを保管してください。','バックアップを保存','バックアップを復元','現在のデータを置き換えますか？','復元しました。','有効なバックアップではありません。','収入の使い道','固定費の内訳','収入源','残りの配分','円グラフ','棒グラフ','合計','「予算」で金額を入力してください。','未配分','その他','時間の推移','下で最初の月を保存してください。','月の記録','月','この月を保存','保存しました ✓','過去の月は保存後に金額を修正します。','収入','固定費','貯金','残り','累計貯金','予測','毎月の貯金額','残り全部','項目「{a}」','平均貯金額','開始：{a}（開始残高）','年利（%）任意','期間','6か月','1年','2年','5年','10年','{a}の予測額','うち利息：{a}','利息あり','利息なし','一定額での試算。物価や急な出費は含みません。','設定','言語','通貨','通貨を変えても金額は換算されません。','今日のヒント','閉じる','1週間非表示','1か月非表示','一般的な情報で、個別の助言ではありません。','削除','給料','家賃','電気・ガス','電話・ネット','保険','交通費','食費','貯金','娯楽','予備費','定期','臨時','臨時の項目は今月のみ計算し、予測に含めません。','臨時の項目を削除','予測から除外した臨時分：{a}','期間中ずっとプラス','期間中ずっとマイナス','{a}にマイナスになります','{a}にプラスになります','投資','開始残高は投資していないお金です。積立は貯金額から差し引きます。','投資を追加','投資額','毎月の積立','年利回り %','含める','含めない','投資を除く','対象の投資を含む','現在','未投資の資金が{a}から不足します','利回りは仮定です。保証はなく、損失の可能性があります。']};
+fr:['Mon budget','Enregistré sur ce téléphone.','Impossible d’enregistrer sur ce téléphone.','Il me reste ce mois','Saisissez vos revenus pour commencer.','Attention : vos frais dépassent vos revenus.','{a} de vos revenus · frais : {b}','Budget','Graphiques','Évolution','Projection','Solde de départ','L’argent que vous avez déjà. Il n’est compté qu’une seule fois.','Revenus','Ajouter un revenu','Frais obligatoires','Ajouter un frais','Répartir le reste','Ajouter une part','Nom','Sans nom','{a} des revenus','{a} du reste','Il faut d’abord un reste à répartir.','Saisissez d’abord vos revenus.','Tout le reste est réparti.','Il reste à répartir : {a}','Vous dépassez de {a}','Sauvegarde','Vos données restent seulement sur ce téléphone. Gardez-en une copie.','Télécharger une sauvegarde','Restaurer une sauvegarde','Remplacer les données actuelles par cette sauvegarde ?','Sauvegarde restaurée.','Ce fichier n’est pas une sauvegarde valide.','Où vont mes revenus','Détail des frais','Sources de revenus','Répartition du reste','Graphique rond','Barres','Total','Saisissez des montants dans l’onglet Budget.','Non réparti','Autres','Courbe dans le temps','Enregistrez un premier mois ci-dessous.','Mes mois','Mois','Enregistrer ce mois','Mois enregistré ✓','Pour un mois passé, enregistrez-le puis corrigez ses montants.','Revenus','Frais','Mis de côté','Reste','Argent de côté cumulé','Projection','Montant mis de côté chaque mois','Tout le reste','Part « {a} »','Moyenne mise de côté','Départ : {a} (solde de départ, onglet Budget)','Intérêt annuel (%), facultatif','Durée','6 mois','1 an','2 ans','5 ans','10 ans','Total estimé en {a}','dont intérêts : {a}','Avec intérêts','Sans intérêts','Estimation à montant constant, hors inflation et imprévus.','Réglages','Langue','Devise','Changer de devise ne convertit pas les montants.','Conseil du jour','Fermer','Masquer 1 semaine','Masquer 1 mois','Information générale, pas un conseil financier personnalisé.','Supprimer','Salaire','Loyer','Électricité / gaz','Téléphone / internet','Assurances','Transport','Courses','Épargne','Loisirs','Imprévus','Régulier','Ponctuel','Un ponctuel compte ce mois-ci, mais pas dans les projections.','Retirer les ponctuels','Ponctuels non comptés : {a}','Reste positif sur toute la période','Reste négatif sur toute la période','Devient négatif en {a}','Devient positif en {a}','Mes placements','Le solde de départ est l’argent non placé. Les versements sont pris sur ce que vous mettez de côté.','Ajouter un placement','Montant placé','Versement par mois','Rendement %/an','Compté','Non compté','Sans placements','Avec placements comptés','Aujourd’hui','Argent non placé insuffisant à partir de {a}','Le rendement est votre hypothèse : il n’est pas garanti et une perte est possible.','Bienvenue ! Choisissez votre langue et votre devise.','Commencer','Valider','Créer le mois {a} ?','Supprimer ce mois','Appliquer le régulier aux mois suivants','Mois suivants mis à jour ✓','Ouvrir','Argent','Argent de côté','Transférer de l’argent','Depuis','Vers','Montant','Annuler','Transferts','Plus que le disponible ({a}). Continuer quand même ?','À dépenser','Transféré : {a}','L’argent que vous aviez avant votre premier mois. Il n’est compté qu’une fois.','Chaque mois se modifie à tout moment : les totaux se recalculent.','Montant de départ','Ajouter ce mois','Dépensé','Il reste {a}','Dépassé de {a}','Report : {a}','Ajouter une enveloppe','Ajouter une épargne','Va dans votre argent de côté','Les frais sont déjà déduits plus haut : ne les notez pas ici. Le reste ou le dépassement est reporté au mois suivant.','Prévu et dépensé','Disponible : {a}'],
+en:['My budget','Saved on this phone.','Could not save on this phone.','Left this month','Enter your income to start.','Warning: your costs exceed your income.','{a} of your income · costs: {b}','Budget','Charts','History','Forecast','Starting balance','Money you already have. Counted only once.','Income','Add income','Fixed costs','Add a cost','Split what is left','Add a share','Name','Unnamed','{a} of income','{a} of remainder','You need money left to split first.','Enter your income first.','Everything left is allocated.','Still to allocate: {a}','Over by {a}','Backup','Your data stays only on this phone. Keep a copy.','Download a backup','Restore a backup','Replace current data with this backup?','Backup restored.','This file is not a valid backup.','Where my income goes','Fixed costs detail','Income sources','Split of the remainder','Pie chart','Bars','Total','Enter amounts in the Budget tab.','Unallocated','Other','Over time','Save a first month below.','My months','Month','Save this month','Month saved ✓','For a past month, save it then correct its amounts.','Income','Costs','Set aside','Left','Total set aside','Forecast','Amount set aside each month','Everything left','Share “{a}”','Average set aside','Start: {a} (starting balance, Budget tab)','Annual interest (%), optional','Duration','6 months','1 year','2 years','5 years','10 years','Estimated total in {a}','including interest: {a}','With interest','Without interest','Estimate with a constant amount, excluding inflation and surprises.','Settings','Language','Currency','Changing currency does not convert amounts.','Tip of the day','Close','Hide 1 week','Hide 1 month','General information, not personal financial advice.','Delete','Salary','Rent','Electricity / gas','Phone / internet','Insurance','Transport','Groceries','Savings','Leisure','Unexpected','Recurring','One-off','One-off items count this month but not in the forecast.','Remove one-off items','One-off items excluded: {a}','Stays positive for the whole period','Stays negative for the whole period','Turns negative in {a}','Turns positive in {a}','My investments','The starting balance is money not invested. Payments are taken from what you set aside.','Add an investment','Amount invested','Monthly payment','Return %/year','Counted','Not counted','Without investments','With counted investments','Today','Uninvested money runs short from {a}','The return is your assumption: it is not guaranteed and losses are possible.','Welcome! Choose your language and currency.','Start','Confirm','Create {a}?','Delete this month','Apply recurring items to later months','Later months updated ✓','Open','Money','Money set aside','Move money','From','To','Amount','Cancel','Transfers','More than available ({a}). Continue anyway?','To spend','Moved: {a}','Money you had before your first month. Counted only once.','Any month can be edited at any time: totals update.','Initial amount','Add this month','Spent','{a} left','Over by {a}','Carried over: {a}','Add an envelope','Add savings','Goes to your money set aside','Costs are already deducted above: do not enter them here. What is left or overspent carries to the next month.','Planned vs spent','Available: {a}'],
+es:['Mi presupuesto','Guardado en este teléfono.','No se pudo guardar en este teléfono.','Me queda este mes','Introduce tus ingresos para empezar.','Atención: tus gastos superan tus ingresos.','{a} de tus ingresos · gastos: {b}','Presupuesto','Gráficos','Evolución','Previsión','Saldo inicial','El dinero que ya tienes. Solo se cuenta una vez.','Ingresos','Añadir ingreso','Gastos fijos','Añadir gasto','Repartir el resto','Añadir parte','Nombre','Sin nombre','{a} de los ingresos','{a} del resto','Primero debe quedar dinero para repartir.','Introduce primero tus ingresos.','Todo el resto está repartido.','Falta por repartir: {a}','Te pasas en {a}','Copia de seguridad','Tus datos solo están en este teléfono. Guarda una copia.','Descargar copia','Restaurar copia','¿Sustituir los datos actuales por esta copia?','Copia restaurada.','Este archivo no es una copia válida.','A dónde van mis ingresos','Detalle de gastos','Fuentes de ingresos','Reparto del resto','Circular','Barras','Total','Introduce importes en Presupuesto.','Sin repartir','Otros','Curva en el tiempo','Guarda un primer mes abajo.','Mis meses','Mes','Guardar este mes','Mes guardado ✓','Para un mes pasado, guárdalo y corrige sus importes.','Ingresos','Gastos','Apartado','Resto','Ahorro acumulado','Previsión','Cantidad apartada cada mes','Todo el resto','Parte «{a}»','Media apartada','Inicio: {a} (saldo inicial, en Presupuesto)','Interés anual (%), opcional','Duración','6 meses','1 año','2 años','5 años','10 años','Total estimado en {a}','intereses incluidos: {a}','Con intereses','Sin intereses','Estimación con importe constante, sin inflación ni imprevistos.','Ajustes','Idioma','Moneda','Cambiar la moneda no convierte los importes.','Consejo del día','Cerrar','Ocultar 1 semana','Ocultar 1 mes','Información general, no asesoramiento financiero personal.','Eliminar','Salario','Alquiler','Luz / gas','Teléfono / internet','Seguros','Transporte','Compras','Ahorro','Ocio','Imprevistos','Habitual','Puntual','Lo puntual cuenta este mes, pero no en la previsión.','Quitar los puntuales','Puntuales no incluidos: {a}','Se mantiene positivo todo el periodo','Sigue negativo todo el periodo','Pasa a negativo en {a}','Pasa a positivo en {a}','Mis inversiones','El saldo inicial es el dinero no invertido. Las aportaciones salen de lo que apartas.','Añadir inversión','Importe invertido','Aportación mensual','Rentabilidad %/año','Contada','No contada','Sin inversiones','Con inversiones contadas','Hoy','El dinero no invertido no alcanza desde {a}','La rentabilidad es tu suposición: no está garantizada y puede haber pérdidas.','¡Bienvenido! Elige idioma y moneda.','Empezar','Confirmar','¿Crear {a}?','Eliminar este mes','Aplicar lo habitual a los meses siguientes','Meses siguientes actualizados ✓','Abrir','Dinero','Dinero apartado','Mover dinero','Desde','Hacia','Importe','Cancelar','Transferencias','Supera lo disponible ({a}). ¿Continuar?','Para gastar','Transferido: {a}','El dinero que tenías antes del primer mes. Solo se cuenta una vez.','Puedes editar cualquier mes: los totales se recalculan.','Importe inicial','Añadir este mes','Gastado','Quedan {a}','Excedido en {a}','Arrastre: {a}','Añadir un sobre','Añadir un ahorro','Va a tu dinero apartado','Los gastos fijos ya están descontados: no los anotes aquí. Lo que sobra o falta pasa al mes siguiente.','Previsto y gastado','Disponible: {a}'],
+de:['Mein Budget','Auf diesem Handy gespeichert.','Speichern auf diesem Handy nicht möglich.','Diesen Monat übrig','Gib zuerst deine Einnahmen ein.','Achtung: Fixkosten übersteigen die Einnahmen.','{a} der Einnahmen · Fixkosten: {b}','Budget','Grafiken','Verlauf','Prognose','Startguthaben','Geld, das du schon hast. Es zählt nur einmal.','Einnahmen','Einnahme hinzufügen','Fixkosten','Kosten hinzufügen','Rest aufteilen','Anteil hinzufügen','Name','Ohne Namen','{a} der Einnahmen','{a} vom Rest','Zuerst muss etwas übrig bleiben.','Gib zuerst deine Einnahmen ein.','Der Rest ist vollständig verteilt.','Noch zu verteilen: {a}','Um {a} überschritten','Sicherung','Deine Daten liegen nur auf diesem Handy. Behalte eine Kopie.','Sicherung herunterladen','Sicherung wiederherstellen','Aktuelle Daten durch diese Sicherung ersetzen?','Sicherung wiederhergestellt.','Diese Datei ist keine gültige Sicherung.','Wohin meine Einnahmen gehen','Fixkosten im Detail','Einnahmequellen','Aufteilung des Rests','Kreis','Balken','Summe','Trage Beträge unter Budget ein.','Nicht verteilt','Sonstige','Verlauf über die Zeit','Speichere unten einen ersten Monat.','Meine Monate','Monat','Monat speichern','Monat gespeichert ✓','Vergangenen Monat speichern und dann korrigieren.','Einnahmen','Kosten','Zurückgelegt','Rest','Angespart insgesamt','Prognose','Monatlich zurückgelegt','Der ganze Rest','Anteil „{a}“','Durchschnitt zurückgelegt','Start: {a} (Startguthaben, unter Budget)','Jahreszins (%), optional','Dauer','6 Monate','1 Jahr','2 Jahre','5 Jahre','10 Jahre','Geschätzt im {a}','davon Zinsen: {a}','Mit Zinsen','Ohne Zinsen','Schätzung mit festem Betrag, ohne Inflation und Unvorhergesehenes.','Einstellungen','Sprache','Währung','Ein Währungswechsel rechnet Beträge nicht um.','Tipp des Tages','Schließen','1 Woche ausblenden','1 Monat ausblenden','Allgemeine Information, keine persönliche Finanzberatung.','Löschen','Gehalt','Miete','Strom / Gas','Telefon / Internet','Versicherungen','Verkehr','Einkäufe','Sparen','Freizeit','Unvorhergesehenes','Regelmäßig','Einmalig','Einmaliges zählt diesen Monat, aber nicht in der Prognose.','Einmalige entfernen','Einmaliges nicht gezählt: {a}','Bleibt im ganzen Zeitraum positiv','Bleibt im ganzen Zeitraum negativ','Wird negativ im {a}','Wird positiv im {a}','Meine Anlagen','Das Startguthaben ist nicht angelegtes Geld. Einzahlungen kommen aus dem Zurückgelegten.','Anlage hinzufügen','Angelegter Betrag','Monatliche Rate','Rendite %/Jahr','Gezählt','Nicht gezählt','Ohne Anlagen','Mit gezählten Anlagen','Heute','Nicht angelegtes Geld reicht ab {a} nicht','Die Rendite ist deine Annahme: nicht garantiert, Verluste sind möglich.','Willkommen! Wähle Sprache und Währung.','Starten','Bestätigen','{a} anlegen?','Diesen Monat löschen','Regelmäßiges auf spätere Monate anwenden','Spätere Monate aktualisiert ✓','Öffnen','Geld','Zurückgelegtes Geld','Geld umbuchen','Von','Nach','Betrag','Abbrechen','Umbuchungen','Mehr als verfügbar ({a}). Trotzdem?','Zum Ausgeben','Umgebucht: {a}','Geld, das du vor dem ersten Monat hattest. Zählt nur einmal.','Jeder Monat ist jederzeit änderbar: Summen werden neu berechnet.','Anfangsbetrag','Diesen Monat hinzufügen','Ausgegeben','Noch {a}','Um {a} überzogen','Übertrag: {a}','Umschlag hinzufügen','Sparen hinzufügen','Geht ins zurückgelegte Geld','Fixkosten sind oben schon abgezogen: hier nicht eintragen. Rest oder Überzug geht in den Folgemonat.','Geplant und ausgegeben','Verfügbar: {a}'],
+it:['Il mio budget','Salvato su questo telefono.','Impossibile salvare su questo telefono.','Mi resta questo mese','Inserisci le entrate per iniziare.','Attenzione: le spese superano le entrate.','{a} delle entrate · spese: {b}','Budget','Grafici','Andamento','Previsione','Saldo iniziale','I soldi che hai già. Contati una sola volta.','Entrate','Aggiungi entrata','Spese fisse','Aggiungi spesa','Dividi il resto','Aggiungi quota','Nome','Senza nome','{a} delle entrate','{a} del resto','Serve prima un resto da dividere.','Inserisci prima le entrate.','Tutto il resto è distribuito.','Da distribuire: {a}','Superi di {a}','Backup','I dati restano solo su questo telefono. Conservane una copia.','Scarica un backup','Ripristina un backup','Sostituire i dati attuali con questo backup?','Backup ripristinato.','Questo file non è un backup valido.','Dove vanno le entrate','Dettaglio spese','Fonti di entrata','Divisione del resto','A torta','Barre','Totale','Inserisci importi in Budget.','Non distribuito','Altro','Andamento nel tempo','Salva un primo mese qui sotto.','I miei mesi','Mese','Salva questo mese','Mese salvato ✓','Per un mese passato, salvalo e correggi gli importi.','Entrate','Spese','Accantonato','Resto','Totale accantonato','Previsione','Importo accantonato ogni mese','Tutto il resto','Quota «{a}»','Media accantonata','Partenza: {a} (saldo iniziale, in Budget)','Interesse annuo (%), facoltativo','Durata','6 mesi','1 anno','2 anni','5 anni','10 anni','Totale stimato a {a}','di cui interessi: {a}','Con interessi','Senza interessi','Stima a importo costante, senza inflazione né imprevisti.','Impostazioni','Lingua','Valuta','Cambiare valuta non converte gli importi.','Consiglio del giorno','Chiudi','Nascondi 1 settimana','Nascondi 1 mese','Informazioni generali, non consulenza finanziaria personale.','Elimina','Stipendio','Affitto','Luce / gas','Telefono / internet','Assicurazioni','Trasporti','Spesa','Risparmio','Svago','Imprevisti','Ricorrente','Occasionale','Le voci occasionali contano questo mese, non nella previsione.','Rimuovi le occasionali','Occasionali escluse: {a}','Resta positivo per tutto il periodo','Resta negativo per tutto il periodo','Diventa negativo a {a}','Diventa positivo a {a}','I miei investimenti','Il saldo iniziale è il denaro non investito. I versamenti escono da quanto accantoni.','Aggiungi investimento','Importo investito','Versamento mensile','Rendimento %/anno','Contato','Non contato','Senza investimenti','Con investimenti contati','Oggi','Il denaro non investito non basta da {a}','Il rendimento è una tua ipotesi: non è garantito e sono possibili perdite.','Benvenuto! Scegli lingua e valuta.','Inizia','Conferma','Creare {a}?','Elimina questo mese','Applica le voci ricorrenti ai mesi successivi','Mesi successivi aggiornati ✓','Apri','Denaro','Denaro accantonato','Sposta denaro','Da','A','Importo','Annulla','Trasferimenti','Più del disponibile ({a}). Continuare?','Da spendere','Trasferito: {a}','Il denaro che avevi prima del primo mese. Contato una sola volta.','Ogni mese è sempre modificabile: i totali si aggiornano.','Importo iniziale','Aggiungi questo mese','Speso','Restano {a}','Superato di {a}','Riporto: {a}','Aggiungi una busta','Aggiungi un risparmio','Va nel denaro accantonato','Le spese fisse sono già detratte: non annotarle qui. L’avanzo o lo sforamento passa al mese dopo.','Previsto e speso','Disponibile: {a}'],
+pt:['O meu orçamento','Guardado neste telemóvel.','Não foi possível guardar neste telemóvel.','Sobra este mês','Introduza os rendimentos para começar.','Atenção: as despesas excedem os rendimentos.','{a} dos rendimentos · despesas: {b}','Orçamento','Gráficos','Evolução','Projeção','Saldo inicial','O dinheiro que já tem. Conta apenas uma vez.','Rendimentos','Adicionar rendimento','Despesas fixas','Adicionar despesa','Dividir o resto','Adicionar parte','Nome','Sem nome','{a} dos rendimentos','{a} do resto','É preciso ter um resto para dividir.','Introduza primeiro os rendimentos.','Todo o resto está distribuído.','Falta distribuir: {a}','Excede em {a}','Cópia de segurança','Os dados ficam só neste telemóvel. Guarde uma cópia.','Descarregar cópia','Restaurar cópia','Substituir os dados atuais por esta cópia?','Cópia restaurada.','Este ficheiro não é uma cópia válida.','Para onde vai o dinheiro','Detalhe das despesas','Fontes de rendimento','Divisão do resto','Circular','Barras','Total','Introduza valores em Orçamento.','Não distribuído','Outros','Curva no tempo','Guarde um primeiro mês abaixo.','Os meus meses','Mês','Guardar este mês','Mês guardado ✓','Para um mês passado, guarde-o e corrija os valores.','Rendimentos','Despesas','Posto de lado','Resto','Poupança acumulada','Projeção','Valor posto de lado por mês','Todo o resto','Parte «{a}»','Média posta de lado','Início: {a} (saldo inicial, em Orçamento)','Juro anual (%), opcional','Duração','6 meses','1 ano','2 anos','5 anos','10 anos','Total estimado em {a}','juros incluídos: {a}','Com juros','Sem juros','Estimativa com valor constante, sem inflação nem imprevistos.','Definições','Idioma','Moeda','Mudar de moeda não converte os valores.','Conselho do dia','Fechar','Ocultar 1 semana','Ocultar 1 mês','Informação geral, não é aconselhamento financeiro pessoal.','Eliminar','Salário','Renda','Luz / gás','Telefone / internet','Seguros','Transportes','Compras','Poupança','Lazer','Imprevistos','Regular','Pontual','O pontual conta este mês, mas não na projeção.','Remover os pontuais','Pontuais não incluídos: {a}','Mantém-se positivo em todo o período','Mantém-se negativo em todo o período','Fica negativo em {a}','Fica positivo em {a}','Os meus investimentos','O saldo inicial é o dinheiro não investido. Os reforços saem do que põe de lado.','Adicionar investimento','Valor investido','Reforço mensal','Retorno %/ano','Contado','Não contado','Sem investimentos','Com investimentos contados','Hoje','Dinheiro não investido insuficiente desde {a}','O retorno é uma hipótese sua: não é garantido e pode haver perdas.','Bem-vindo! Escolha o idioma e a moeda.','Começar','Confirmar','Criar {a}?','Eliminar este mês','Aplicar o regular aos meses seguintes','Meses seguintes atualizados ✓','Abrir','Dinheiro','Dinheiro de lado','Transferir dinheiro','De','Para','Valor','Cancelar','Transferências','Acima do disponível ({a}). Continuar?','Para gastar','Transferido: {a}','O dinheiro que tinha antes do primeiro mês. Conta só uma vez.','Pode editar qualquer mês: os totais são recalculados.','Valor inicial','Adicionar este mês','Gasto','Sobram {a}','Excedido em {a}','Transitado: {a}','Adicionar um envelope','Adicionar uma poupança','Vai para o dinheiro de lado','As despesas fixas já foram deduzidas: não as anote aqui. O que sobra ou falta passa para o mês seguinte.','Previsto e gasto','Disponível: {a}'],
+nl:['Mijn budget','Opgeslagen op deze telefoon.','Opslaan op deze telefoon lukt niet.','Deze maand over','Vul je inkomsten in om te beginnen.','Let op: je vaste lasten zijn hoger dan je inkomsten.','{a} van je inkomsten · lasten: {b}','Budget','Grafieken','Verloop','Prognose','Beginsaldo','Geld dat je al hebt. Telt maar één keer.','Inkomsten','Inkomst toevoegen','Vaste lasten','Last toevoegen','Rest verdelen','Deel toevoegen','Naam','Naamloos','{a} van inkomsten','{a} van de rest','Er moet eerst geld overblijven.','Vul eerst je inkomsten in.','Alles is verdeeld.','Nog te verdelen: {a}','{a} te veel','Back-up','Je gegevens staan alleen op deze telefoon. Bewaar een kopie.','Back-up downloaden','Back-up terugzetten','Huidige gegevens vervangen door deze back-up?','Back-up teruggezet.','Dit bestand is geen geldige back-up.','Waar mijn geld heen gaat','Details vaste lasten','Inkomstenbronnen','Verdeling van de rest','Cirkel','Staven','Totaal','Vul bedragen in bij Budget.','Niet verdeeld','Overig','Verloop in de tijd','Sla hieronder een eerste maand op.','Mijn maanden','Maand','Deze maand opslaan','Maand opgeslagen ✓','Sla een vorige maand op en corrigeer de bedragen.','Inkomsten','Lasten','Opzij gezet','Rest','Totaal gespaard','Prognose','Bedrag opzij per maand','De hele rest','Deel “{a}”','Gemiddeld opzij','Start: {a} (beginsaldo, bij Budget)','Jaarrente (%), optioneel','Looptijd','6 maanden','1 jaar','2 jaar','5 jaar','10 jaar','Geschat totaal in {a}','waarvan rente: {a}','Met rente','Zonder rente','Schatting met vast bedrag, zonder inflatie en tegenvallers.','Instellingen','Taal','Valuta','Van valuta wisselen rekent bedragen niet om.','Tip van de dag','Sluiten','1 week verbergen','1 maand verbergen','Algemene informatie, geen persoonlijk financieel advies.','Verwijderen','Salaris','Huur','Stroom / gas','Telefoon / internet','Verzekeringen','Vervoer','Boodschappen','Sparen','Vrije tijd','Onvoorzien','Terugkerend','Eenmalig','Eenmalige posten tellen deze maand, niet in de prognose.','Eenmalige posten wissen','Eenmalig niet meegeteld: {a}','Blijft de hele periode positief','Blijft de hele periode negatief','Wordt negatief in {a}','Wordt positief in {a}','Mijn beleggingen','Het beginsaldo is niet belegd geld. Inleg komt uit wat je opzij zet.','Belegging toevoegen','Belegd bedrag','Inleg per maand','Rendement %/jaar','Meegeteld','Niet meegeteld','Zonder beleggingen','Met meegetelde beleggingen','Vandaag','Niet-belegd geld schiet tekort vanaf {a}','Het rendement is jouw aanname: niet gegarandeerd en verlies is mogelijk.','Welkom! Kies je taal en valuta.','Beginnen','Bevestigen','{a} aanmaken?','Deze maand verwijderen','Terugkerende posten op latere maanden toepassen','Latere maanden bijgewerkt ✓','Openen','Geld','Opzij gezet geld','Geld overboeken','Van','Naar','Bedrag','Annuleren','Overboekingen','Meer dan beschikbaar ({a}). Toch doorgaan?','Om uit te geven','Overgeboekt: {a}','Geld dat je had vóór je eerste maand. Telt maar één keer.','Elke maand kun je altijd wijzigen: totalen worden herberekend.','Beginbedrag','Deze maand toevoegen','Uitgegeven','Nog {a}','{a} overschreden','Overgedragen: {a}','Envelop toevoegen','Spaardeel toevoegen','Gaat naar je gespaarde geld','Vaste lasten zijn hierboven al afgetrokken: noteer ze hier niet. Rest of tekort gaat naar de volgende maand.','Gepland en uitgegeven','Beschikbaar: {a}'],
+ru:['Мой бюджет','Сохранено на этом телефоне.','Не удалось сохранить на телефоне.','Остаток за месяц','Введите доходы, чтобы начать.','Внимание: расходы превышают доходы.','{a} от доходов · расходы: {b}','Бюджет','Графики','Динамика','Прогноз','Начальный остаток','Деньги, которые уже есть. Учитываются один раз.','Доходы','Добавить доход','Обязательные расходы','Добавить расход','Распределить остаток','Добавить долю','Название','Без названия','{a} доходов','{a} остатка','Сначала нужен остаток.','Сначала введите доходы.','Весь остаток распределён.','Осталось распределить: {a}','Превышение на {a}','Резервная копия','Данные хранятся только на этом телефоне. Сделайте копию.','Скачать копию','Восстановить копию','Заменить текущие данные этой копией?','Копия восстановлена.','Это не файл резервной копии.','Куда уходят доходы','Расходы подробно','Источники дохода','Распределение остатка','Круг','Столбцы','Итого','Введите суммы во вкладке «Бюджет».','Не распределено','Прочее','График по времени','Сохраните первый месяц ниже.','Мои месяцы','Месяц','Сохранить месяц','Месяц сохранён ✓','Прошлый месяц: сохраните и исправьте суммы.','Доходы','Расходы','Отложено','Остаток','Всего накоплено','Прогноз','Откладываю в месяц','Весь остаток','Доля «{a}»','Среднее отложенное','Старт: {a} (начальный остаток, вкладка «Бюджет»)','Годовой процент (%), необязательно','Срок','6 месяцев','1 год','2 года','5 лет','10 лет','Прогноз на {a}','в том числе проценты: {a}','С процентами','Без процентов','Оценка при постоянной сумме, без инфляции и непредвиденного.','Настройки','Язык','Валюта','Смена валюты не пересчитывает суммы.','Совет дня','Закрыть','Скрыть на неделю','Скрыть на месяц','Общая информация, не личная финансовая консультация.','Удалить','Зарплата','Аренда','Электричество / газ','Телефон / интернет','Страховки','Транспорт','Продукты','Накопления','Досуг','Непредвиденное','Регулярно','Разово','Разовые учитываются в этом месяце, но не в прогнозе.','Убрать разовые','Разовые не учтены: {a}','Весь период в плюсе','Весь период в минусе','Уйдёт в минус: {a}','Выйдет в плюс: {a}','Мои вложения','Начальный остаток — это не вложенные деньги. Взносы берутся из отложенного.','Добавить вложение','Вложенная сумма','Взнос в месяц','Доходность %/год','Учитывать','Не учитывать','Без вложений','С учтёнными вложениями','Сегодня','Свободных денег не хватит с {a}','Доходность — ваше предположение: она не гарантирована, возможны убытки.','Добро пожаловать! Выберите язык и валюту.','Начать','Подтвердить','Создать {a}?','Удалить этот месяц','Применить регулярное к следующим месяцам','Следующие месяцы обновлены ✓','Открыть','Деньги','Отложенные деньги','Перевести деньги','Откуда','Куда','Сумма','Отмена','Переводы','Больше доступного ({a}). Всё равно продолжить?','На траты','Переведено: {a}','Деньги, что были до первого месяца. Учитываются один раз.','Любой месяц можно изменить: итоги пересчитаются.','Начальная сумма','Добавить этот месяц','Потрачено','Осталось {a}','Перерасход {a}','Перенос: {a}','Добавить конверт','Добавить накопление','Идёт в отложенные деньги','Обязательные расходы уже вычтены выше: не вносите их здесь. Остаток или перерасход переносится на следующий месяц.','План и траты','Доступно: {a}'],
+tr:['Bütçem','Bu telefona kaydedildi.','Bu telefona kaydedilemedi.','Bu ay kalan','Başlamak için gelirinizi girin.','Dikkat: giderler geliri aşıyor.','Gelirin {a} kadarı · giderler: {b}','Bütçe','Grafikler','Geçmiş','Tahmin','Başlangıç bakiyesi','Elinizde olan para. Yalnızca bir kez sayılır.','Gelirler','Gelir ekle','Zorunlu giderler','Gider ekle','Kalanı paylaştır','Pay ekle','Ad','Adsız','gelirin {a}','kalanın {a}','Önce paylaştırılacak para kalmalı.','Önce gelirinizi girin.','Kalanın tamamı paylaştırıldı.','Paylaştırılacak: {a}','{a} aşıldı','Yedek','Verileriniz yalnızca bu telefonda. Bir kopya saklayın.','Yedek indir','Yedeği geri yükle','Mevcut veriler bu yedekle değiştirilsin mi?','Yedek yüklendi.','Bu dosya geçerli bir yedek değil.','Gelirim nereye gidiyor','Gider ayrıntıları','Gelir kaynakları','Kalanın paylaşımı','Pasta','Çubuk','Toplam','Bütçe sekmesine tutar girin.','Paylaştırılmamış','Diğer','Zaman grafiği','Aşağıdan ilk ayı kaydedin.','Aylarım','Ay','Bu ayı kaydet','Ay kaydedildi ✓','Geçmiş ayı kaydedip tutarlarını düzeltin.','Gelir','Gider','Kenara ayrılan','Kalan','Toplam birikim','Tahmin','Her ay kenara ayrılan','Kalanın tamamı','“{a}” payı','Ortalama ayrılan','Başlangıç: {a} (başlangıç bakiyesi, Bütçe sekmesi)','Yıllık faiz (%), isteğe bağlı','Süre','6 ay','1 yıl','2 yıl','5 yıl','10 yıl','{a} tahmini toplam','faiz dahil: {a}','Faizli','Faizsiz','Sabit tutarla tahmin; enflasyon ve sürprizler hariç.','Ayarlar','Dil','Para birimi','Para birimi değişince tutarlar çevrilmez.','Günün ipucu','Kapat','1 hafta gizle','1 ay gizle','Genel bilgidir, kişisel finans tavsiyesi değildir.','Sil','Maaş','Kira','Elektrik / gaz','Telefon / internet','Sigorta','Ulaşım','Market','Birikim','Eğlence','Beklenmedik','Düzenli','Tek seferlik','Tek seferlikler bu ay sayılır, tahminde sayılmaz.','Tek seferlikleri kaldır','Hariç tutulan tek seferlik: {a}','Tüm dönem boyunca artıda','Tüm dönem boyunca ekside','Eksiye düşme: {a}','Artıya geçme: {a}','Yatırımlarım','Başlangıç bakiyesi yatırılmamış paradır. Ödemeler ayırdığınız tutardan düşülür.','Yatırım ekle','Yatırılan tutar','Aylık ödeme','Getiri %/yıl','Sayılıyor','Sayılmıyor','Yatırımlar hariç','Sayılan yatırımlarla','Bugün','Yatırılmamış para {a} itibarıyla yetmiyor','Getiri sizin varsayımınızdır: garanti değildir, kayıp olabilir.','Hoş geldiniz! Dil ve para birimi seçin.','Başla','Onayla','{a} oluşturulsun mu?','Bu ayı sil','Düzenli kalemleri sonraki aylara uygula','Sonraki aylar güncellendi ✓','Aç','Para','Kenardaki para','Para aktar','Nereden','Nereye','Tutar','İptal','Aktarımlar','Mevcut tutardan fazla ({a}). Devam edilsin mi?','Harcanacak','Aktarılan: {a}','İlk aydan önce sahip olduğunuz para. Bir kez sayılır.','Her ay istediğiniz zaman düzenlenir: toplamlar güncellenir.','Başlangıç tutarı','Bu ayı ekle','Harcanan','{a} kaldı','{a} aşıldı','Devreden: {a}','Zarf ekle','Birikim ekle','Kenardaki paraya eklenir','Zorunlu giderler yukarıda düşüldü: buraya yazmayın. Artan veya aşan sonraki aya devreder.','Planlanan ve harcanan','Kullanılabilir: {a}'],
+ar:['ميزانيتي','تم الحفظ على هذا الهاتف.','تعذر الحفظ على هذا الهاتف.','المتبقي هذا الشهر','أدخل دخلك للبدء.','تنبيه: المصاريف أكبر من الدخل.','{a} من دخلك · المصاريف: {b}','الميزانية','الرسوم','التطور','التوقع','الرصيد الأولي','المال الذي تملكه الآن. يُحسب مرة واحدة فقط.','الدخل','إضافة دخل','المصاريف الإلزامية','إضافة مصروف','توزيع المتبقي','إضافة حصة','الاسم','بدون اسم','{a} من الدخل','{a} من المتبقي','يجب أن يتبقى مال للتوزيع أولاً.','أدخل دخلك أولاً.','تم توزيع كل المتبقي.','بقي للتوزيع: {a}','تجاوزت بمقدار {a}','نسخة احتياطية','بياناتك على هذا الهاتف فقط. احتفظ بنسخة.','تنزيل نسخة','استعادة نسخة','هل تستبدل البيانات الحالية بهذه النسخة؟','تمت استعادة النسخة.','هذا الملف ليس نسخة صالحة.','أين يذهب دخلي','تفاصيل المصاريف','مصادر الدخل','توزيع المتبقي','دائري','أعمدة','المجموع','أدخل المبالغ في تبويب الميزانية.','غير موزع','أخرى','المنحنى عبر الزمن','احفظ أول شهر أدناه.','أشهري','الشهر','حفظ هذا الشهر','تم حفظ الشهر ✓','لشهر سابق: احفظه ثم صحح مبالغه.','الدخل','المصاريف','المدخر','المتبقي','مجموع المدخرات','التوقع','المبلغ المدخر كل شهر','كل المتبقي','حصة «{a}»','متوسط المدخر','البداية: {a} (الرصيد الأولي)','الفائدة السنوية (%)، اختياري','المدة','6 أشهر','سنة','سنتان','5 سنوات','10 سنوات','المجموع المتوقع في {a}','منها فوائد: {a}','مع الفوائد','بدون فوائد','تقدير بمبلغ ثابت دون التضخم والطوارئ.','الإعدادات','اللغة','العملة','تغيير العملة لا يحوّل المبالغ.','نصيحة اليوم','إغلاق','إخفاء أسبوعاً','إخفاء شهراً','معلومات عامة وليست استشارة مالية شخصية.','حذف','الراتب','الإيجار','الكهرباء / الغاز','الهاتف / الإنترنت','التأمين','النقل','المشتريات','الادخار','الترفيه','الطوارئ','متكرر','لمرة واحدة','المبالغ لمرة واحدة تُحسب هذا الشهر فقط، لا في التوقع.','حذف المبالغ المؤقتة','غير محسوب في التوقع: {a}','يبقى موجباً طوال المدة','يبقى سالباً طوال المدة','يصبح سالباً في {a}','يصبح موجباً في {a}','استثماراتي','الرصيد الأولي هو المال غير المستثمر. الدفعات تؤخذ مما تدخره.','إضافة استثمار','المبلغ المستثمر','الدفعة الشهرية','العائد %/سنة','محسوب','غير محسوب','بدون الاستثمارات','مع الاستثمارات المحسوبة','اليوم','المال غير المستثمر لا يكفي ابتداءً من {a}','العائد افتراض منك: غير مضمون والخسارة ممكنة.','مرحباً! اختر اللغة والعملة.','ابدأ','تأكيد','إنشاء {a}؟','حذف هذا الشهر','تطبيق المتكرر على الأشهر التالية','تم تحديث الأشهر التالية ✓','فتح','المال','المال المدخر','تحويل مال','من','إلى','المبلغ','إلغاء','التحويلات','أكثر من المتاح ({a}). هل تتابع؟','للإنفاق','المحوَّل: {a}','المال الذي كان لديك قبل الشهر الأول. يُحسب مرة واحدة.','يمكن تعديل أي شهر في أي وقت وتُعاد الحسابات.','المبلغ الأولي','إضافة هذا الشهر','المصروف','بقي {a}','تجاوز بمقدار {a}','المرحّل: {a}','إضافة ظرف','إضافة ادخار','يذهب إلى مالك المدخر','المصاريف الإلزامية مخصومة أعلاه: لا تسجلها هنا. الفائض أو التجاوز يُرحّل للشهر التالي.','المخطط والمصروف','المتاح: {a}'],
+zh:['我的预算','已保存在本手机。','无法保存到本手机。','本月结余','输入收入即可开始。','注意：固定支出超过收入。','占收入 {a} · 支出：{b}','预算','图表','历史','预测','初始余额','您现有的钱，只计算一次。','收入','添加收入','固定支出','添加支出','分配结余','添加项目','名称','未命名','占收入 {a}','占结余 {a}','需要先有结余才能分配。','请先输入收入。','结余已全部分配。','尚未分配：{a}','超出 {a}','备份','数据仅保存在本手机，请留存备份。','下载备份','恢复备份','用此备份替换当前数据？','备份已恢复。','该文件不是有效备份。','收入去向','支出明细','收入来源','结余分配','饼图','条形图','合计','请在“预算”中输入金额。','未分配','其他','时间曲线','请先在下方保存一个月。','月份记录','月份','保存本月','已保存 ✓','过去的月份：先保存，再修改金额。','收入','支出','存下','结余','累计存款','预测','每月存入金额','全部结余','项目“{a}”','平均存款','起点：{a}（初始余额）','年利率（%），可选','期限','6个月','1年','2年','5年','10年','{a} 预计总额','其中利息：{a}','含利息','不含利息','按固定金额估算，未计通胀和意外。','设置','语言','货币','切换货币不会换算金额。','每日提示','关闭','隐藏一周','隐藏一个月','仅为一般信息，非个人理财建议。','删除','工资','房租','水电燃气','电话/网络','保险','交通','日常采购','储蓄','娱乐','应急','固定','一次性','一次性项目计入本月，但不计入预测。','清除一次性项目','未计入的一次性项目：{a}','整个期间保持为正','整个期间为负','{a} 起变为负数','{a} 起转为正数','我的投资','初始余额指未投资的钱。每月投入从您存下的钱中扣除。','添加投资','已投金额','每月投入','年收益率 %','计入','不计入','不含投资','含计入的投资','今天','未投资资金从 {a} 起不足','收益率是您的假设，不作保证，可能亏损。','欢迎！请选择语言和货币。','开始','确认','创建 {a}？','删除本月','将固定项目应用到之后的月份','之后月份已更新 ✓','打开','资金','存下的钱','转移资金','从','到','金额','取消','转账记录','超过可用金额（{a}）。仍要继续吗？','用于花费','已转出：{a}','第一个月之前您已有的钱，只计一次。','任何月份都可随时修改，合计会重新计算。','初始金额','添加该月','已花费','剩余 {a}','超支 {a}','上月结转：{a}','添加预算信封','添加储蓄项','计入您存下的钱','固定支出已在上方扣除，请勿在此重复记录。结余或超支会结转到下月。','计划与实际','可用：{a}'],
+ja:['家計簿','この端末に保存しました。','この端末に保存できません。','今月の残り','収入を入力して始めましょう。','注意：固定費が収入を超えています。','収入の{a} · 固定費：{b}','予算','グラフ','推移','予測','開始残高','今あるお金。一度だけ計算されます。','収入','収入を追加','固定費','固定費を追加','残りを配分','項目を追加','名前','名称なし','収入の{a}','残りの{a}','配分できる残りが必要です。','先に収入を入力してください。','残りはすべて配分済みです。','未配分：{a}','{a}超過','バックアップ','データはこの端末だけにあります。コピーを保管してください。','バックアップを保存','バックアップを復元','現在のデータを置き換えますか？','復元しました。','有効なバックアップではありません。','収入の使い道','固定費の内訳','収入源','残りの配分','円グラフ','棒グラフ','合計','「予算」で金額を入力してください。','未配分','その他','時間の推移','下で最初の月を保存してください。','月の記録','月','この月を保存','保存しました ✓','過去の月は保存後に金額を修正します。','収入','固定費','貯金','残り','累計貯金','予測','毎月の貯金額','残り全部','項目「{a}」','平均貯金額','開始：{a}（開始残高）','年利（%）任意','期間','6か月','1年','2年','5年','10年','{a}の予測額','うち利息：{a}','利息あり','利息なし','一定額での試算。物価や急な出費は含みません。','設定','言語','通貨','通貨を変えても金額は換算されません。','今日のヒント','閉じる','1週間非表示','1か月非表示','一般的な情報で、個別の助言ではありません。','削除','給料','家賃','電気・ガス','電話・ネット','保険','交通費','食費','貯金','娯楽','予備費','定期','臨時','臨時の項目は今月のみ計算し、予測に含めません。','臨時の項目を削除','予測から除外した臨時分：{a}','期間中ずっとプラス','期間中ずっとマイナス','{a}にマイナスになります','{a}にプラスになります','投資','開始残高は投資していないお金です。積立は貯金額から差し引きます。','投資を追加','投資額','毎月の積立','年利回り %','含める','含めない','投資を除く','対象の投資を含む','現在','未投資の資金が{a}から不足します','利回りは仮定です。保証はなく、損失の可能性があります。','ようこそ！言語と通貨を選んでください。','始める','確定','{a}を作成しますか？','この月を削除','定期項目を以降の月に反映','以降の月を更新しました ✓','開く','お金','貯めたお金','お金を移す','移動元','移動先','金額','キャンセル','移動の記録','残高（{a}）を超えています。続けますか？','使うお金','移動済み：{a}','最初の月より前に持っていたお金。一度だけ計算します。','どの月もいつでも修正でき、合計は再計算されます。','開始金額','この月を追加','使った額','残り {a}','{a} 超過','繰越：{a}','封筒を追加','貯金項目を追加','貯めたお金に入ります','固定費は上で差し引き済みです。ここには記入しないでください。残りや超過は翌月に繰り越します。','予定と実績','使える額：{a}']};
 const NAMES={fr:'Français',en:'English',es:'Español',de:'Deutsch',it:'Italiano',pt:'Português',nl:'Nederlands',ru:'Русский',tr:'Türkçe',ar:'العربية',zh:'中文',ja:'日本語'};
 const TIPS={
 fr:['Notez vos dépenses pendant un mois : on découvre souvent des oublis.','Mettez de l’argent de côté dès que le revenu arrive, pas à la fin du mois.','Visez une réserve d’urgence de 3 à 6 mois de dépenses essentielles.','Passez en revue vos abonnements et résiliez ceux que vous n’utilisez plus.','Avant un achat non prévu, attendez 48 heures.','Faites une liste avant les courses et tenez-vous-y.','Comparez vos contrats d’assurance, d’énergie et de téléphone une fois par an.','Remboursez d’abord les dettes au taux le plus élevé.','Donnez un nom et une date à chaque objectif d’épargne.','Programmez un virement automatique vers votre épargne.','Lors d’une hausse de revenu, épargnez-en une partie avant de vous y habituer.','Anticipez les dépenses annuelles en mettant 1/12 de côté chaque mois.','Investir comporte un risque de perte : n’investissez pas l’argent dont vous aurez bientôt besoin.','Intérêts composés : les intérêts produisent à leur tour des intérêts. Le temps compte.','Diversifier, c’est ne pas mettre tous ses œufs dans le même panier.','Des frais de placement élevés réduisent fortement le gain sur la durée. Vérifiez-les.','Un rendement élevé « garanti » est un signal d’alerte d’arnaque.','Ne placez pas votre argent dans un produit que vous ne comprenez pas.','L’inflation réduit le pouvoir d’achat de l’argent qui ne rapporte rien.','Un fonds indiciel suit un panier de titres ; il peut monter comme baisser.','Investir une petite somme régulière évite de chercher le « bon moment ».'],
@@ -128,30 +147,71 @@ const pct=(a,b)=>b>0?(a/b).toLocaleString(loc(),{style:'percent',maximumFraction
 const line=(n,v='')=>({id:uid(),n,v});
 const tl=k=>T(k);
 const fresh=()=>({revenus:[line(tl('salary'))],frais:['rent','power','phone','insurance','transport'].map(k=>line(tl(k))),parts:[['food','40'],['savings','30'],['leisure','20'],['misc','10']].map(([k,v])=>line(tl(k),v)),hist:{},proj:null,solde:'',inv:[]});
-const valid=d=>d&&['revenus','frais','parts'].every(k=>Array.isArray(d[k]));
+const ym=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+const NOW=()=>ym(new Date());
+const addM=(m,n)=>{const [y,mm]=m.split('-');return ym(new Date(y,+mm-1+n,1))};
+let B, view;
+const months=()=>Object.keys(state.months).sort();
+const clone=o=>JSON.parse(JSON.stringify(o,(k,v)=>k==='el'?undefined:v));
+const isName=(k,n)=>Object.values(L).some(a=>a[K.indexOf(k)]===n);
+const fresh0=()=>{const m=fresh();m.parts[1].s=true;return m};
+const valid=d=>d&&(d.months&&Object.values(d.months).every(m=>['revenus','frais','parts'].every(k=>Array.isArray(m[k])))&&Object.keys(d.months).length||['revenus','frais','parts'].every(k=>Array.isArray(d[k])));
+// reprend les données des anciennes versions : le budget actuel devient le mois en cours
 function load(d){
   const lang=L[d.lang]?d.lang:'fr', cur=/^[A-Z]{3}$/.test(d.cur)?d.cur:'EUR';
-  // ancienne version : « argent déjà de côté » de la projection devient le solde de départ
-  const solde=d.solde??d.proj?.start??'';
-  return{revenus:d.revenus,frais:d.frais,parts:d.parts,hist:d.hist||{},proj:d.proj||null,inv:Array.isArray(d.inv)?d.inv:[],solde,lang,cur};
+  const st={lang,cur,solde:d.solde??d.proj?.start??'',proj:d.proj||null,inv:Array.isArray(d.inv)?d.inv:[],tr:Array.isArray(d.tr)?d.tr:[],months:d.months,setup:!!d.setup};
+  if(!st.months){
+    const word=k=>L[lang][K.indexOf(k)];
+    const parts=d.parts.map(x=>({...x,s:isName('savings',x.n)}));
+    st.months={[NOW()]:{revenus:d.revenus,frais:d.frais,parts}};
+    for(const [m,h] of Object.entries(d.hist||{})) if(m!==NOW()&&/^\d{4}-\d{2}$/.test(m))
+      st.months[m]={revenus:[line(word('income'),h.r)],frais:[line(word('expenses'),h.f)],parts:[{...line(word('savings'),h.e||''),u:'€',s:true}]};
+  }
+  return st;
+}
+// un nouveau mois reprend le régulier du mois le plus proche
+function makeMonth(m){
+  const all=months(), ref=[...all].reverse().find(x=>x<m)||all[0];
+  const c=clone(state.months[ref]); c.revenus=c.revenus.filter(x=>!x.p); c.frais=c.frais.filter(x=>!x.p); c.parts.forEach(x=>delete x.sp);
+  state.months[m]=c;
 }
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state,(k,v)=>k==='el'?undefined:v));$('etat').textContent=T('saved')}catch(e){$('etat').textContent=T('saveFail')}};
-const isSaving=id=>state.parts.find(x=>Object.values(L).some(a=>a[K.indexOf('savings')]===x.n));
 const unit=(x,k)=>x.u||(k==='parts'?'%':'€');
 const sum=l=>l.reduce((t,x)=>t+num(x.v),0);
 const keep=(l,rec)=>rec?l.filter(x=>!x.p):l;
-const rev=rec=>sum(keep(state.revenus,rec));
+const rev=rec=>sum(keep(B.revenus,rec));
 const base=(k,rec)=>k==='parts'?Math.max(rev(rec)-totF(rec),0):rev(rec);
 const amt=(x,k,rec)=>unit(x,k)==='%'?base(k,rec)*num(x.v)/100:num(x.v);
-const totF=rec=>keep(state.frais,rec).reduce((t,x)=>t+amt(x,'frais',rec),0);
-const totP=rec=>state.parts.reduce((t,x)=>t+amt(x,'parts',rec),0);
+const totF=rec=>keep(B.frais,rec).reduce((t,x)=>t+amt(x,'frais',rec),0);
+const totP=rec=>B.parts.reduce((t,x)=>t+amt(x,'parts',rec),0);
+const at=(m,fn)=>{const o=B;B=state.months[m];try{return fn()}finally{B=o}};
+const saved=(m,rec)=>at(m,()=>B.parts.filter(x=>x.s).reduce((t,x)=>t+amt(x,'parts',rec),0));
+const moved=(key,upto)=>state.tr.reduce((t,x)=>upto&&x.month>upto?t:t+(x.to===key?x.amt:0)-(x.from===key?x.amt:0),0);
+const cashAt=m=>parse(state.solde)+months().filter(x=>x<=m).reduce((t,x)=>t+saved(x),0)+moved('cash',m);
+const invVal=it=>num(it.v)+moved('inv:'+it.id);
+// report : uniquement pour les mois où une dépense a été notée
+function carried(id,m){
+  let acc=0;
+  for(const x of months().filter(x=>x<m)){
+    const p=state.months[x].parts.find(y=>y.id===id);
+    if(p&&!p.s&&p.sp!=null&&p.sp!=='')acc+=at(x,()=>amt(p,'parts'))-num(p.sp)-fromPart(id,x);
+  }
+  return acc;
+}
+const envLeft=(p,m)=>at(m,()=>amt(p,'parts'))+carried(p.id,m)-num(p.sp)-fromPart(p.id,m);
+const fromPart=(id,m)=>state.tr.reduce((t,x)=>t+(x.from==='part:'+id&&x.month===m?x.amt:0),0);
 function el(tag,attrs={},text){const e=['svg','path','circle','line','text'].includes(tag)?document.createElementNS('http://www.w3.org/2000/svg',tag):document.createElement(tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e}
 
+function choice(options,current,pick,cls){
+  const f=el('div',{class:'freq'+(cls||''),role:'group'});
+  for(const [val,label] of options){const o=el('button',{type:'button','aria-pressed':String(current===val)},label);o.onclick=()=>pick(val);f.append(o)}
+  return f;
+}
 function draw(){
   for(const k of ['revenus','frais','parts']){
     $(k).textContent='';
-    for(const it of state[k]){
-      const wrap=el('div'), row=el('div',{class:'row'}), name=el('input',{placeholder:T('name'),'aria-label':T('name')}), val=el('input',{class:'num',inputmode:'decimal'});
+    for(const it of B[k]){
+      const wrap=el('div'), row=el('div',{class:'row'}), name=el('input',{placeholder:T('name'),'aria-label':T('name'),enterkeyhint:'done'}), val=el('input',{class:'num',inputmode:'decimal',enterkeyhint:'done'});
       name.value=it.n; val.value=it.v;
       name.oninput=()=>{it.n=name.value;changed()};
       val.oninput=()=>{it.v=val.value;changed()};
@@ -167,28 +227,29 @@ function draw(){
             if(!b){it.el.textContent=T(k==='parts'?'needRest':'needRev');return}
             it.v=write(to==='%'?num(it.v)/b*100:b*num(it.v)/100);
           }
-          it.u=to; draw(); changed();
+          it.u=to; draw(); done();
         };
         row.append(u);
       }
       const del=el('button',{class:'del','aria-label':T('del')},'×');
-      del.onclick=()=>{state[k]=state[k].filter(x=>x!==it);draw();changed()};
+      del.onclick=()=>{if(del.textContent==='×'&&num(it.v)){del.textContent='✔';return}B[k]=B[k].filter(x=>x!==it);draw();done()};
       row.append(del);
       it.el=el('div',{class:'info'});
       wrap.append(row,it.el);
-      if(k!=='parts'){
-        const f=el('div',{class:'freq',role:'group'});
-        for(const [p,label] of [[false,'🔁 '+T('recurring')],[true,'⚡ '+T('oneoff')]]){
-          const o=el('button',{type:'button','aria-pressed':String(!!it.p===p)},label);
-          o.onclick=()=>{it.p=p;draw();save()};
-          f.append(o);
+      if(k==='parts'){
+        wrap.className='part';
+        if(it.s)wrap.append(el('div',{class:'info'},'🐷 '+T('goesSav')));
+        else{
+          const line_=el('label',{class:'spent'}), inp=el('input',{inputmode:'decimal',enterkeyhint:'done',placeholder:symbol()});
+          inp.value=it.sp??''; inp.oninput=()=>{it.sp=inp.value;changed()};
+          it.st=el('b'); line_.append(el('span',{},'🛒 '+T('spent')),inp,it.st); wrap.append(line_);
         }
-        wrap.append(f);
       }
+      else wrap.append(choice([[false,'🔁 '+T('recurring')],[true,'⚡ '+T('oneoff')]],!!it.p,v=>{it.p=v;draw();done()},' one'));
       $(k).append(wrap);
     }
   }
-  drawHist(); drawInv(); calc();
+  drawMonths(); drawInv(); drawTr(); calc();
 }
 function calc(){
   const r=rev(), f=totF(), reste=r-f, dispo=Math.max(reste,0), mp=totP();
@@ -198,23 +259,37 @@ function calc(){
   $('solde-v').textContent=money(parse(state.solde));
   $('tr').textContent=money(r); $('tf').textContent=money(f);
   $('tp').textContent=money(mp)+' · '+pct(mp,dispo);
-  state.revenus.forEach(x=>x.el.textContent=money(num(x.v))+' · '+T('ofRev',pct(num(x.v),r)));
-  state.frais.forEach(x=>x.el.textContent=money(amt(x,'frais'))+' · '+T('ofRev',pct(amt(x,'frais'),r)));
-  state.parts.forEach(x=>{const m=amt(x,'parts');x.el.textContent=money(m)+' · '+T('ofRest',pct(m,dispo))+' · '+T('ofRev',pct(m,r))});
+  B.revenus.forEach(x=>x.el.textContent=money(num(x.v))+' · '+T('ofRev',pct(num(x.v),r)));
+  B.frais.forEach(x=>x.el.textContent=money(amt(x,'frais'))+' · '+T('ofRev',pct(amt(x,'frais'),r)));
+  B.parts.forEach(x=>{const m=amt(x,'parts'),t=fromPart(x.id,view);x.el.textContent=money(m)+' · '+T('ofRest',pct(m,dispo))+' · '+T('ofRev',pct(m,r))+(t?' · '+T('moved',money(t)):'');
+    if(x.st){const c=carried(x.id,view), left=envLeft(x,view);
+      x.st.textContent=T(left<-.005?'overEnv':'leftEnv',money(Math.abs(left))); x.st.style.color=left<-.005?'var(--bad)':'var(--good)';
+      if(Math.abs(c)>=.005)x.el.textContent+=' · '+T('carry',money(c))+' · '+T('avail',money(m+c))}
+  });
   const d=dispo-mp, e=Math.abs(d), both=money(e)+(dispo?' ('+T('ofRest',pct(e,dispo))+')':'');
   $('alerte').className='info'+(d<-0.005?' bad':'');
   $('alerte').textContent=e<0.005?(dispo?T('allDone'):''):T(d>0?'toSplit':'over',both);
-  $('vider').hidden=![...state.revenus,...state.frais].some(x=>x.p);
-  charts(); curve(); project();
+  money_(); drawHist(); planned(); charts(); curve(); project();
 }
 let vue='all', forme='rond';
+function planned(){
+  const box=$('pvs'); box.textContent='';
+  const l=B.parts.filter(x=>!x.s).map(x=>[x.n.trim()||T('noname'),Math.max(amt(x,'parts')+carried(x.id,view),0),num(x.sp)]);
+  const max=Math.max(1,...l.flatMap(x=>[x[1],x[2]]));
+  for(const [n,plan,sp] of l){
+    box.append(el('div',{class:'leg'},n));
+    for(const [k,v,c] of [['avail',plan,'var(--other)'],['spent',sp,sp>plan+.005?'var(--bad)':'var(--good)']]){
+      box.append(el('div',{class:'info'},k==='avail'?T('avail',money(v)):T('spent')+' : '+money(v)+(sp>plan+.005?' ⚠':'')),el('div',{class:'hbar',style:`width:${v/max*100}%;background:${c}`}));
+    }
+  }
+}
 function charts(){
   const reste=base('parts'), nom=x=>x.n.trim()||T('noname');
   let l;
-  if(vue==='rev')l=state.revenus.map(x=>[nom(x),num(x.v)]);
-  else if(vue==='frais')l=state.frais.map(x=>[nom(x),amt(x,'frais')]);
+  if(vue==='rev')l=B.revenus.map(x=>[nom(x),num(x.v)]);
+  else if(vue==='frais')l=B.frais.map(x=>[nom(x),amt(x,'frais')]);
   else{
-    l=state.parts.map(x=>[nom(x),amt(x,'parts')]);
+    l=B.parts.map(x=>[nom(x),amt(x,'parts')]);
     if(vue==='all'){l.unshift([T('fix'),totF()]);if(reste-totP()>0.005)l.push([T('unalloc'),reste-totP()])}
   }
   l=l.filter(x=>x[1]>0);
@@ -277,39 +352,80 @@ function lines(box,pts,series){
 }
 const fmtMonth=d=>d.toLocaleDateString(loc(),{month:'short',year:'numeric'});
 const mLabel=k=>{const [y,m]=k.split('-');return fmtMonth(new Date(y,m-1,1))};
-const months=()=>Object.keys(state.hist).sort();
 function curve(){
-  const k=months();
-  if(!k.length){$('courbe').textContent=T('noMonth');return}
-  let cum=parse(state.solde);
-  lines($('courbe'),k.map(m=>{const h=state.hist[m],r=num(h.r),f=num(h.f),[y,mm]=m.split('-');cum+=num(h.e);return{x:y*12+ +mm,label:mLabel(m),vals:[r,f,r-f,cum]}}),
+  lines($('courbe'),months().map(m=>{const [r,f]=at(m,()=>[rev(),totF()]),[y,mm]=m.split('-');return{x:y*12+ +mm,label:mLabel(m),vals:[r,f,r-f,cashAt(m)]}}),
     [{n:T('income'),c:'var(--s1)'},{n:T('expenses'),c:'var(--s2)'},{n:T('rest'),c:'var(--s3)'},{n:T('cumul'),c:'var(--s7)'}]);
+}
+function go(m){view=m;B=state.months[m];draw()}
+function openMonth(m){
+  if(!/^\d{4}-\d{2}$/.test(m))return;
+  if(!state.months[m]){if(!confirm(T('newMonth',mLabel(m))))return drawMonths();makeMonth(m);save()}
+  go(m); showTab('budget'); scrollTo(0,0);
+}
+function drawMonths(){
+  const sel=$('m-sel'); sel.textContent='';
+  for(const m of months().reverse())sel.append(el('option',{value:m},mLabel(m)));
+  sel.value=view; $('delm').hidden=view===NOW(); $('apply').hidden=!months().some(m=>m>view);
 }
 function drawHist(){
   const box=$('histo'); box.textContent='';
   for(const m of months().reverse()){
-    const h=state.hist[m], g=el('div',{class:'hist'}); g.append(el('b',{},mLabel(m)));
-    for(const [key,label] of [['r','income'],['f','expenses'],['e','aside']]){
-      const lab=el('label',{},T(label)), inp=el('input',{inputmode:'decimal'});
-      inp.value=h[key]??''; inp.oninput=()=>{h[key]=inp.value;if(key==='e')delete h.er;changed()};
-      lab.append(inp); g.append(lab);
-    }
-    const del=el('button',{class:'del','aria-label':T('del')+' '+mLabel(m)},'×');
-    del.onclick=()=>{if(del.textContent==='×'){del.textContent='✔';return}delete state.hist[m];drawHist();changed()};
-    g.append(del); box.append(g);
+    const row=el('div',{class:'mrow'}), txt=el('div'), [r,f]=at(m,()=>[rev(),totF()]);
+    txt.append(el('b',{},mLabel(m)),el('div',{class:'info'},T('income')+' '+money(r)+' · '+T('expenses')+' '+money(f)+' · '+T('aside')+' '+money(saved(m))));
+    const b=el('button',{class:'unit',style:'padding:8px 10px'},T('openM')); b.onclick=()=>openMonth(m);
+    row.append(txt,b); box.append(row);
   }
 }
-const defProj=()=>({base:isSaving()?.id||'reste',rate:'',dur:'12'});
+// argent, placements, transferts
+function money_(){
+  const now=NOW(), cash=cashAt(now), on=state.inv.filter(x=>x.on).reduce((t,x)=>t+invVal(x),0);
+  $('cash').textContent=money(cash); $('cash').style.color=cash<0?'var(--bad)':'';
+  const box=$('inv-now'); box.textContent='';
+  if(state.inv.length)for(const [label,val] of [['noInv',cash],['withInv',cash+on]]){const r=el('div',{class:'leg'});r.append(el('span',{},T(label)),el('b',{},money(val)));box.append(r)}
+  for(const x of state.inv)if(x.cur)x.cur.textContent=T('today')+' : '+money(invVal(x));
+}
+function label(key,m){
+  const [type,id]=key.split(':');
+  if(type==='cash')return T('cashTitle');
+  if(type==='inv')return state.inv.find(x=>x.id===id)?.n||T('noname');
+  return T('part',state.months[m]?.parts.find(x=>x.id===id)?.n||T('noname'));
+}
+const available=key=>{const [type,id]=key.split(':');
+  if(type==='cash')return cashAt(NOW());
+  if(type==='inv')return invVal(state.inv.find(x=>x.id===id));
+  return envLeft(B.parts.find(x=>x.id===id),view)};
+function openMove(to){
+  const from=$('mv-from'), dest=$('mv-to'); from.textContent=''; dest.textContent='';
+  const keys=['cash',...B.parts.filter(x=>!x.s).map(x=>'part:'+x.id),...state.inv.map(x=>'inv:'+x.id)];
+  for(const k of keys){
+    from.append(el('option',{value:k},label(k,view)+' ('+money(available(k))+')'));
+    if(!k.startsWith('part:'))dest.append(el('option',{value:k},label(k,view)));
+  }
+  dest.value=to||(state.inv[0]?'inv:'+state.inv[0].id:'cash'); from.value=dest.value==='cash'&&state.inv[0]?'inv:'+state.inv[0].id:'cash';
+  $('mv-amt').value=''; $('mv-err').textContent=''; $('move').showModal();
+}
+function drawTr(){
+  const box=$('trlist'); box.textContent='';
+  if(!state.tr.length){box.append(el('div',{class:'info'},'—'));return}
+  for(const t of [...state.tr].reverse()){
+    const row=el('div',{class:'mrow'}), txt=el('div');
+    txt.append(el('b',{},money(t.amt)),el('div',{class:'info'},mLabel(t.month)+' · '+label(t.from,t.month)+' → '+label(t.to,t.month)));
+    const d=el('button',{class:'del','aria-label':T('del')},'×');
+    d.onclick=()=>{if(d.textContent==='×'){d.textContent='✔';return}state.tr=state.tr.filter(x=>x!==t);draw();done()};
+    row.append(txt,d); box.append(row);
+  }
+}
+const defProj=()=>({base:state.months[NOW()].parts.find(x=>x.s)?.id||'reste',rate:'',dur:'12'});
 function drawInv(){
   const box=$('inv'); box.textContent='';
   for(const it of state.inv){
     const g=el('div',{class:'inv'}), top=el('div',{class:'top'}), name=el('input',{placeholder:T('name'),'aria-label':T('name')});
-    name.value=it.n; name.oninput=()=>{it.n=name.value;save()};
+    name.value=it.n; name.oninput=()=>{it.n=name.value;save()}; name.onchange=()=>drawTr();
     const del=el('button',{class:'del','aria-label':T('del')},'×');
-    del.onclick=()=>{if(del.textContent==='×'){del.textContent='✔';return}state.inv=state.inv.filter(x=>x!==it);drawInv();changed()};
+    del.onclick=()=>{if(del.textContent==='×'){del.textContent='✔';return}state.inv=state.inv.filter(x=>x!==it);state.tr=state.tr.filter(t=>t.from!=='inv:'+it.id&&t.to!=='inv:'+it.id);draw();done()};
     top.append(name,del);
     const three=el('div',{class:'three'});
-    for(const [key,label] of [['v','invNow'],['m','invMonthly'],['t','invYield']]){
+    for(const [key,label] of [['v','invStart'],['m','invMonthly'],['t','invYield']]){
       const lab=el('label',{},T(label)), inp=el('input',{inputmode:key==='t'?'text':'decimal',placeholder:'0'});
       inp.value=it[key]; inp.oninput=()=>{it[key]=inp.value;changed()};
       lab.append(inp); three.append(lab);
@@ -317,28 +433,31 @@ function drawInv(){
     const f=el('div',{class:'freq',role:'group'});
     for(const [on,label] of [[true,'✅ '+T('counted')],[false,'⛔ '+T('notCounted')]]){
       const o=el('button',{type:'button','aria-pressed':String(it.on===on)},label);
-      o.onclick=()=>{it.on=on;drawInv();changed()};
+      o.onclick=()=>{it.on=on;drawInv();calc();done()};
       f.append(o);
     }
-    it.el=el('div',{class:'info'});
-    g.append(top,three,f,it.el); box.append(g);
+    it.el=el('div',{class:'info'}); it.cur=el('b',{class:'info',style:'display:block'});
+    const mv=el('button',{class:'add'},'⇄ '+T('transfer')); mv.onclick=()=>openMove('inv:'+it.id);
+    g.append(top,three,it.cur,mv,f,it.el); box.append(g);
   }
 }
-function project(){
-  const p=state.proj||defProj(), reste=rev(true)-totF(true), k=months().filter(m=>state.hist[m].e!=null);
-  const opts=[['reste',T('allRest'),reste],...state.parts.map(x=>[x.id,T('part',x.n||T('noname')),amt(x,'parts',true)])];
-  if(k.length)opts.push(['moy',T('avg'),k.reduce((t,m)=>t+num(state.hist[m].er??state.hist[m].e),0)/k.length]);
+function project(){ at(NOW(),project_) }
+function project_(){
+  const p=state.proj||defProj(), reste=rev(true)-totF(true);
+  const past=months().filter(m=>m<=NOW());
+  const opts=[['reste',T('allRest'),reste],...B.parts.map(x=>[x.id,T('part',x.n||T('noname')),amt(x,'parts',true)])];
+  if(past.length>1)opts.push(['moy',T('avg'),past.reduce((t,m)=>t+saved(m,true),0)/past.length]);
   const sel=$('p-base'); sel.textContent='';
   for(const [v,n,m] of opts)sel.append(el('option',{value:v},n+' ('+money(m)+')'));
   const cur=opts.find(o=>o[0]===p.base)||opts[0];
   sel.value=cur[0]; $('p-dur').value=p.dur;
   if(document.activeElement!==$('p-rate'))$('p-rate').value=p.rate;
-  const m=reste<0?reste:cur[2], start=parse(state.solde), rate=num(p.rate)/100/12, n=+p.dur, now=new Date();
-  const exclu=state.revenus.filter(x=>x.p).reduce((t,x)=>t+num(x.v),0)-state.frais.filter(x=>x.p).reduce((t,x)=>t+amt(x,'frais'),0);
-  $('p-depart').textContent=(reste<0?T('overdraw')+' ('+money(reste)+') · ':'')+T('startUsed',money(start))+([...state.revenus,...state.frais].some(x=>x.p&&num(x.v))?' · '+T('excluded',money(exclu)):'');
+  const m=reste<0?reste:cur[2], start=cashAt(NOW()), rate=num(p.rate)/100/12, n=+p.dur, now=new Date();
+  const exclu=B.revenus.filter(x=>x.p).reduce((t,x)=>t+num(x.v),0)-B.frais.filter(x=>x.p).reduce((t,x)=>t+amt(x,'frais'),0);
+  $('p-depart').textContent=(reste<0?T('overdraw')+' ('+money(reste)+') · ':'')+T('cashTitle')+' : '+money(start)+([...B.revenus,...B.frais].some(x=>x.p&&num(x.v))?' · '+T('excluded',money(exclu)):'');
   // cash = argent non placé ; chaque versement en sort et rejoint son placement
   const all=state.inv, on=all.filter(x=>x.on), paid=all.reduce((t,x)=>t+num(x.m),0);
-  let cash=start, gain=0; const vals=all.map(x=>num(x.v)), pts=[];
+  let cash=start, gain=0; const vals=all.map(invVal), pts=[];
   const counted=()=>all.reduce((t,x,i)=>t+(x.on?vals[i]:0),0);
   const startOn=counted();
   for(let i=0;i<=n;i++){
@@ -350,8 +469,6 @@ function project(){
     pts.push({x:i,label:fmtMonth(new Date(now.getFullYear(),now.getMonth()+i,1)),vals:on.length?[total,cash]:[total]});
   }
   all.forEach((x,k)=>{if(x.el)x.el.textContent='→ '+pts[n].label+' : '+money(vals[k])});
-  const now2=$('inv-now'); now2.textContent='';
-  if(all.length)for(const [label,val] of [['noInv',start],['withInv',start+startOn]]){const r=el('div',{class:'leg'});r.append(el('span',{},T('today')+' · '+T(label)),el('b',{},money(val)));now2.append(r)}
   const v=pts[n].vals[0], res=$('p-res'); res.textContent='';
   const neg=pts[0].vals[0]<0, flip=pts.find(p=>(p.vals[0]<0)!==neg), bad=flip?!neg:neg;
   res.append(el('p',{},T('estimate',pts[n].label)));
@@ -365,52 +482,82 @@ function project(){
   lines($('p-chart'),pts,on.length?[{n:T('withInv'),c:'var(--good)',sign:true},{n:T('noInv'),c:'var(--other)',dash:true}]:[{n:T('total'),sign:true}]);
 }
 function changed(){calc();save()}
+let tt;
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1600)}
+function done(){calc();save();toast('✔ '+T('saved'));navigator.vibrate?.(25)}
 function translate(){
   const h=document.documentElement; h.lang=state.lang; h.dir=state.lang==='ar'?'rtl':'ltr';
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));
   document.title=T('title'); $('b-set').setAttribute('aria-label',T('settings')); $('b-tip').setAttribute('aria-label',T('tipTitle'));
-  $('lang').value=state.lang;
+  $('lang').value=$('s-lang').value=state.lang; $('ok').textContent='✔ '+T('validate'); $('m-prev').setAttribute('aria-label',T('month')+' -1'); $('m-next').setAttribute('aria-label',T('month')+' +1');
   let names; try{names=new Intl.DisplayNames([state.lang],{type:'currency'})}catch(e){}
   const list=Intl.supportedValuesOf?Intl.supportedValuesOf('currency'):['EUR','USD','GBP','CHF','CAD','JPY','CNY','MAD','DZD','TND','XOF','XAF'];
-  $('cur').textContent='';
-  for(const c of list)$('cur').append(el('option',{value:c},c+' – '+(names?.of(c)||c)));
-  $('cur').value=state.cur;
+  for(const id of ['cur','s-cur']){
+    $(id).textContent='';
+    for(const c of list)$(id).append(el('option',{value:c},c+' – '+(names?.of(c)||c)));
+    $(id).value=state.cur;
+  }
   draw();
 }
-for(const l in L)$('lang').append(el('option',{value:l},NAMES[l]));
-$('lang').onchange=e=>{
+for(const l in L)for(const id of ['lang','s-lang'])$(id).append(el('option',{value:l},NAMES[l]));
+$('lang').onchange=$('s-lang').onchange=e=>{
   // réécrit les montants avec le bon séparateur et traduit les noms proposés par défaut
-  const items=[...state.revenus,...state.frais,...state.parts];
-  const vals=items.map(x=>x.v===''?'':parse(x.v)), solde=state.solde===''?'':parse(state.solde), rate=state.proj?.rate?parse(state.proj.rate):'';
-  const hist=Object.values(state.hist).map(h=>[h,Object.entries(h).map(([k,v])=>[k,v===''?'':parse(v)])]);
-  const keys=['salary','rent','power','phone','insurance','transport','food','savings','leisure','misc'];
-  const found=items.map(x=>keys.find(k=>Object.values(L).some(a=>a[K.indexOf(k)]===x.n)));
-  const inv=state.inv.flatMap(x=>['v','m','t'].map(k=>[x,k,x[k]===''?'':parse(x[k])]));
+  const lists=Object.values(state.months).flatMap(m=>[...m.revenus,...m.frais,...m.parts]);
+  const keys=['salary','rent','power','phone','insurance','transport','food','savings','leisure','misc','income','expenses'];
+  const found=lists.map(x=>keys.find(k=>isName(k,x.n)));
+  const cells=[...lists.map(x=>[x,'v']),...lists.filter(x=>x.sp!=null).map(x=>[x,'sp']),...state.inv.flatMap(x=>[[x,'v'],[x,'m'],[x,'t']]),[state,'solde'],...(state.proj?[[state.proj,'rate']]:[])];
+  const vals=cells.map(([o,k])=>o[k]===''||o[k]==null?'':parse(o[k]));
   state.lang=e.target.value;
-  const w=v=>v===''?'':write(v);
-  items.forEach((x,i)=>{x.v=w(vals[i]);if(found[i])x.n=T(found[i])});
-  for(const [x,k,v] of inv)x[k]=w(v);
-  state.solde=w(solde); if(state.proj)state.proj.rate=w(rate);
-  for(const [h,es] of hist)for(const [k,v] of es)h[k]=w(v);
+  cells.forEach(([o,k],i)=>o[k]=vals[i]===''?'':write(vals[i]));
+  lists.forEach((x,i)=>{if(found[i])x.n=T(found[i])});
   $('solde').value=state.solde; translate(); save();
 };
-$('cur').onchange=e=>{state.cur=e.target.value;draw();save()};
-$('vider').onclick=()=>{if(!confirm(T('clearOne')+' ?'))return;state.revenus=state.revenus.filter(x=>!x.p);state.frais=state.frais.filter(x=>!x.p);draw();save()};
+$('cur').onchange=$('s-cur').onchange=e=>{state.cur=e.target.value;$('cur').value=$('s-cur').value=state.cur;draw();save()};
 $('add-inv').onclick=()=>{state.inv.push({id:uid(),n:'',v:'',m:'',t:'',on:true});drawInv();changed();$('inv').lastChild.querySelector('input').focus()};
 $('solde').oninput=e=>{state.solde=e.target.value;changed()};
-$('b-set').onclick=()=>$('reglages').hidden=!$('reglages').hidden;
-document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{state[b.dataset.add].push(line(''));draw();save();$(b.dataset.add).lastChild.querySelector('input').focus()});
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>document.querySelectorAll('[data-tab]').forEach(c=>{c.setAttribute('aria-pressed',c===b);$('t-'+c.dataset.tab).hidden=c!==b}));
+$('b-set').onclick=()=>{$('reglages').hidden=!$('reglages').hidden;scrollTo(0,0)};
+document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{const k=b.dataset.add==='sav'?'parts':b.dataset.add;B[k].push({...line(''),...(b.dataset.add==='sav'?{s:true}:{})});draw();save();$(k).lastChild.querySelector('input').focus()});
+function showTab(t){
+  document.querySelectorAll('[data-tab]').forEach(c=>{const on=c.dataset.tab===t;c.setAttribute('aria-pressed',on);$('t-'+c.dataset.tab).hidden=!on});
+  $('mbar').hidden=$('hero').hidden=!(t==='budget'||t==='graph');
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{showTab(b.dataset.tab);scrollTo(0,0)});
+$('m-sel').onchange=e=>go(e.target.value);
+$('m-prev').onclick=()=>openMonth(addM(view,-1));
+$('m-next').onclick=()=>openMonth(addM(view,1));
+$('addm').onclick=()=>openMonth($('mois').value);
+$('delm').onclick=()=>{
+  if(!confirm(T('delMonth')+' ('+mLabel(view)+') ?'))return;
+  state.tr=state.tr.filter(t=>t.month!==view); delete state.months[view]; go(NOW()); done();
+};
+$('apply').onclick=()=>{
+  for(const m of months().filter(m=>m>view)){
+    const d=state.months[m], c=clone(B);
+    for(const k of ['revenus','frais'])d[k]=[...c[k].filter(x=>!x.p),...d[k].filter(x=>x.p)];
+    d.parts=c.parts.map(x=>{const old=d.parts.find(y=>y.id===x.id), n={...x};delete n.sp;if(old?.sp!=null)n.sp=old.sp;return n});
+  }
+  save(); draw(); toast(T('applied'));
+};
+$('b-move').onclick=()=>openMove();
+$('mv-no').onclick=()=>$('move').close();
+$('mv-ok').onclick=()=>{
+  const from=$('mv-from').value, to=$('mv-to').value, a=Math.round(num($('mv-amt').value)*100)/100;
+  if(!a||from===to){$('mv-err').textContent=T('from')+' → '+T('to')+' · '+T('amountL')+' ?';return}
+  if(a>available(from)+.005&&!confirm(T('tooMuch',money(available(from)))))return;
+  state.tr.push({id:uid(),month:view,amt:a,from,to}); $('move').close(); draw(); done();
+};
+// validation visible : bouton pendant la saisie, confirmation ensuite
+const typing=e=>e?.matches?.('main input:not([type=file]):not([type=month])');
+addEventListener('focusin',e=>{if(typing(e.target)){$('ok').hidden=false;document.body.classList.add('typing')}});
+addEventListener('focusout',()=>setTimeout(()=>{if(!typing(document.activeElement)){$('ok').hidden=true;document.body.classList.remove('typing')}},100));
+$('ok').onpointerdown=e=>e.preventDefault();
+$('ok').onclick=()=>{const a=document.activeElement;a?.blur();toast('✔ '+T('saved'));navigator.vibrate?.(25)};
+addEventListener('keydown',e=>{if(e.key==='Enter'&&typing(e.target))e.target.blur()});
+addEventListener('change',e=>{if(typing(e.target)){e.target.classList.add('flash');setTimeout(()=>e.target.classList.remove('flash'),900);toast('✔ '+T('saved'));navigator.vibrate?.(25)}});
 $('vue').onchange=e=>{vue=e.target.value;charts()};
 for(const f of ['rond','barres'])$('g-'+f).onclick=()=>{forme=f;for(const g of ['rond','barres'])$('g-'+g).setAttribute('aria-pressed',g===f);charts()};
 for(const [id,key,ev] of [['p-base','base','onchange'],['p-dur','dur','onchange'],['p-rate','rate','oninput']])$(id)[ev]=e=>{state.proj=state.proj||defProj();state.proj[key]=e.target.value;changed()};
-{const d=new Date();$('mois').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
-$('garder').onclick=()=>{
-  const m=$('mois').value; if(!/^\d{4}-\d{2}$/.test(m))return;
-  const s=isSaving();
-  state.hist[m]={r:write(Math.round(rev()*100)/100),f:write(Math.round(totF()*100)/100),e:write(Math.round((s?amt(s,'parts'):0)*100)/100),er:write(Math.round((s?amt(s,'parts',true):0)*100)/100)};
-  drawHist();changed();$('garder').textContent=T('kept');setTimeout(()=>$('garder').textContent=T('keep'),2000);
-};
+$('mois').value=addM(NOW(),-1);
 $('exporter').onclick=()=>{
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([JSON.stringify(state,(k,v)=>k==='el'?undefined:v)],{type:'application/json'}));
@@ -419,7 +566,7 @@ $('exporter').onclick=()=>{
 $('importer').onchange=async e=>{
   const f=e.target.files[0]; if(!f)return;
   try{const d=JSON.parse(await f.text());if(!valid(d))throw 0;
-    if(confirm(T('confirmRestore'))){state=load(d);$('solde').value=state.solde;translate();save();$('etat').textContent=T('restored')}
+    if(confirm(T('confirmRestore'))){state=load(d);state.setup=true;if(!state.months[NOW()])makeMonth(NOW());view=NOW();B=state.months[view];$('solde').value=state.solde;translate();save();$('etat').textContent=T('restored')}
   }catch(err){$('etat').textContent=T('badFile')}
   e.target.value='';
 };
@@ -432,11 +579,26 @@ $('b-tip').onclick=showTip;
 $('c-close').onclick=()=>$('conseil').close();
 for(const [id,days] of [['c-week',7],['c-month',30]])$(id).onclick=()=>{setPrefs({...prefs(),until:today()+days});$('conseil').close()};
 
+const CKEY='monbudget-closed';
+let closed=[]; try{closed=JSON.parse(localStorage.getItem(CKEY))||[]}catch(e){}
+document.querySelectorAll('main section.card').forEach(c=>{
+  const h=c.querySelector(':scope>h2'); if(!h||c.id==='reglages')return;
+  const key=h.dataset.t||h.querySelector('[data-t]')?.dataset.t;
+  const set=v=>{c.classList.toggle('closed',v);h.setAttribute('aria-expanded',String(!v))};
+  h.tabIndex=0; h.setAttribute('role','button'); set(closed.includes(key));
+  h.onclick=()=>{const v=!c.classList.contains('closed');set(v);closed=closed.filter(x=>x!==key);if(v)closed.push(key);try{localStorage.setItem(CKEY,JSON.stringify(closed))}catch(e){}};
+  h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();h.onclick()}};
+});
 let had=false;
-try{const d=JSON.parse(localStorage.getItem(KEY));if(valid(d)){state=load(d);had=true}}catch(e){}
-if(!had)state={...fresh(),lang:state.lang,cur:state.cur};
+try{const raw=localStorage.getItem(KEY), d=JSON.parse(raw);if(valid(d)){if(!d.months)localStorage.setItem(KEY+'-avant',raw);state=load(d);had=true}}catch(e){}
+if(!had){const m=fresh0();state={lang:state.lang,cur:state.cur,solde:'',proj:null,inv:[],tr:[],months:{[NOW()]:m}}}
+if(!state.months[NOW()])makeMonth(NOW());
+view=NOW(); B=state.months[view];
 $('solde').value=state.solde; translate(); $('etat').textContent=T('saved');
-{const p=prefs();if(today()>=(p.until||0)&&p.last!==today()){setPrefs({...p,last:today()});showTip()}}
+function dailyTip(){const p=prefs();if(today()>=(p.until||0)&&p.last!==today()){setPrefs({...p,last:today()});showTip()}}
+$('setup').addEventListener('cancel',e=>e.preventDefault());
+$('s-go').onclick=()=>{state.setup=true;save();$('setup').close();dailyTip()};
+if(state.setup)dailyTip();else $('setup').showModal();
 navigator.storage?.persist?.();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
